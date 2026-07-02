@@ -1,0 +1,48 @@
+# Block AI/ML scraping bots
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Googlebot-Extended
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: DuckAssistant
+Disallow: /
+
+User-agent: Copilot
+Disallow: /
+
+User-agent: DataForSEO
+Disallow: /
+
+# Allow legitimate search engines
+User-agent: Googlebot
+Disallow: 
+
+User-agent: Bingbot
+Disallow: 
+
+User-agent: Slurp
+Disallow: 
+
+# Default - block everything not explicitly allowed
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+
+# Point to sitemap
+Sitemap: https://cautious-decision2342325.surge.sh/sitemap.xml

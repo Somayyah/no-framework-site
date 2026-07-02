@@ -43,8 +43,52 @@ for (let i = 0; i < dirs.length; i++) {
         
         fs.mkdirSync(dist + dirs[k], { recursive: true });
         fs.writeFileSync(dist + dirs[k] + '/' + dirs[k] + ".html", html);
-        console.log(`✓ Generated ${dirs[k]} listing`);
       }
     }
   });
 }
+
+const generateSitemap = () => {
+  const siteUrl = 'https://cautious-decision2342325.surge.sh';  // Change this to your domain
+  const dirs = ['posts', 'projects', 'side-ventures', 'portal'];
+  
+  let urls = [
+    { loc: '/', lastmod: new Date().toISOString().split('T')[0], priority: '1.0' }
+  ];
+  
+  dirs.forEach(dir => {
+    urls.push({
+      loc: `/${dir}/${dir}.html`,
+      lastmod: new Date().toISOString().split('T')[0],
+      priority: '0.8'
+    });
+  });
+  
+  dirs.forEach(dir => {
+    const dirPath = `public/${dir}`;
+    if (fs.existsSync(dirPath)) {
+      fs.readdirSync(dirPath)
+        .filter(f => f.endsWith('.html') && f !== `${dir}.html`)
+        .forEach(file => {
+          urls.push({
+            loc: `/${dir}/${file}`,
+            lastmod: new Date().toISOString().split('T')[0],
+            priority: '0.7'
+          });
+        });
+    }
+  });
+  
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(url => `  <url>
+    <loc>${siteUrl}${url.loc}</loc>
+    <lastmod>${url.lastmod}</lastmod>
+    <priority>${url.priority}</priority>
+  </url>`).join('\n')}
+</urlset>`;
+  
+  fs.writeFileSync('public/sitemap.xml', sitemap);
+};
+
+generateSitemap();

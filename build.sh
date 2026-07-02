@@ -44,5 +44,9 @@ fi
 cp "$SRC/index.js" "$PUBLIC/"
 echo "Copying assets..."
 rsync -a "$SRC/assets/" "$PUBLIC/assets/"
+
+echo "Copying robots.txt..."
+cp robots.txt "$PUBLIC/"
+
 echo "Build complete!"
 python3 -m http.server 8000 -d public/
