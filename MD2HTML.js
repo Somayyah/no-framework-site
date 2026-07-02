@@ -4,7 +4,9 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 
-const converter = new showdown.Converter();
+const converter = new showdown.Converter({
+  maxNesting: 20
+});
 const file = process.argv[2];
 const DEST = process.argv[3];
 
