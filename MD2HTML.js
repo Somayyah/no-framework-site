@@ -3,8 +3,32 @@ const pug = require('pug');
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { execSync } = require('child_process');
+
+function processGoatBlocks(html) {
+  // Find all goat code blocks and convert to SVG using the goat CLI
+  const goatRegex = /<pre><code class="goat language-goat">([\s\S]*?)<\/code><\/pre>/g;
+  return html.replace(goatRegex, (match, content) => {
+    const decoded = content
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"');
+    try {
+      const svg = execSync('goat', { input: decoded, encoding: 'utf8', timeout: 5000 });
+      return `<div class="goat-diagram">\n${svg.trim()}\n</div>`;
+    } catch (e) {
+      console.warn('goat CLI failed, keeping raw code block:', e.message);
+      return match;
+    }
+  });
+}
 
 const converter = new showdown.Converter({
+  tables: true,
+  strikethrough: true,
+  tasklists: true,
+  simplifiedAutoLink: true,
   maxNesting: 20
 });
 const file = process.argv[2];
@@ -17,7 +41,18 @@ const fileContent = fs.readFileSync(file, 'utf8');
 const { data: frontmatter, content: mdContent } = matter(fileContent);
 
 // Only convert the body MD to HTML
-const htmlContent = converter.makeHtml(mdContent);
+let htmlContent;
+{
+  const origError = console.error;
+  console.error = (...args) => {
+    if (!/maximum nesting/.test(args[0])) origError.apply(console, args);
+  };
+  htmlContent = converter.makeHtml(mdContent);
+  console.error = origError;
+}
+
+// Convert goat code blocks to SVG
+htmlContent = processGoatBlocks(htmlContent);
 
 // Extract frontmatter data
 const title = frontmatter.title || base.replace(/_/g, ' ');

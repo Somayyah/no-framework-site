@@ -1,6 +1,7 @@
 #!/bin/bash
 set -e
-shopt -s nullglob 
+shopt -s nullglob
+export PATH="$HOME/go/bin:$PATH"
 SRC="src"
 PUBLIC="public"
 if [ -d "$PUBLIC" ]; then
