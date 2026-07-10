@@ -58,6 +58,17 @@ htmlContent = processGoatBlocks(htmlContent);
 const title = frontmatter.title || base.replace(/_/g, ' ');
 const date = frontmatter.date || '';
 const description = frontmatter.description || '';
+const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+
+let tagsHtml = '';
+if (tags.length > 0) {
+  tagsHtml = '<p class="tags">Tagged: ' +
+    tags.map(t => {
+      const slug = t.toLowerCase().replace(/[\s/]+/g, '-').replace(/[^a-z0-9-]/g, '');
+      return `<a href="/tags/${slug}.html">${t}</a>`;
+    }).join(', ') +
+    '</p>';
+}
 
 // Extract category from DEST path
 const destParts = DEST.split('/');
@@ -77,6 +88,7 @@ block content
     p.description= description
     .post-body
       != contentHtml
+    != tagsHtml
 `;
 
 // Render pug
@@ -85,6 +97,7 @@ const html = pug.render(pugContent, {
   date: date,
   description: description,
   contentHtml: htmlContent,
+  tagsHtml: tagsHtml,
   filename: path.resolve(`src/html/content/${category}/${base}.pug`) 
 });
 
