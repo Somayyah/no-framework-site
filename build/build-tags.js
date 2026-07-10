@@ -23,7 +23,7 @@ for (const cat of categories) {
   const catDir = path.join(contentDir, cat);
   if (!fs.existsSync(catDir)) continue;
 
-  const files = fs.readdirSync(catDir).filter(f => f.endsWith(".md"));
+  const files = fs.readdirSync(catDir).filter(f => f.endsWith(".md") && !f.startsWith("_"));
   for (const file of files) {
     const filePath = path.join(catDir, file);
     const raw = fs.readFileSync(filePath, "utf8");

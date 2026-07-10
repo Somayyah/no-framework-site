@@ -8,4 +8,5 @@ block content
 	p Here I write about things other than IT
 	ul
 		each file in list
-			li: a(href=`/side-ventures/${file}`) #{file}
+			- var linkname = file.replace('.html', '').replace(/_/g, ' ')
+			li: a(href=`/side-ventures/${file}`) #{linkname}

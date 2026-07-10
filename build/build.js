@@ -13,7 +13,7 @@ function buildDateMap() {
   for (const cat of ["posts", "portal", "projects", "side-ventures"]) {
     const catDir = path.join(contentDir, cat);
     if (!fs.existsSync(catDir)) continue;
-    const mdFiles = fs.readdirSync(catDir).filter(f => f.endsWith('.md'));
+    const mdFiles = fs.readdirSync(catDir).filter(f => f.endsWith('.md') && !f.startsWith('_'));
     for (const f of mdFiles) {
       const raw = fs.readFileSync(path.join(catDir, f), 'utf8');
       const { data: fm } = matter(raw);
@@ -45,7 +45,7 @@ for (let i = 0; i < dirs.length; i++) {
       files[dir] = [];
     } else {
       for(let j = 0; j < files_list.length; j++) {
-        if (files_list[j].endsWith('.html') && files_list[j] != dir + ".html") {
+        if (files_list[j].endsWith('.html') && files_list[j] != dir + ".html" && !files_list[j].startsWith('_')) {
           files[dir].push(files_list[j]);
         }
       }

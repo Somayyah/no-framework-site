@@ -8,5 +8,5 @@ block content
 	p Here you can see my posts in chronological order
 	ul
 		each file in list
-			- var linkname = file.replace('.html', '')
+			- var linkname = file.replace('.html', '').replace(/_/g, ' ')
 			li: a(href=`/posts/${file}`) #{linkname}

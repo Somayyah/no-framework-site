@@ -28,7 +28,7 @@ for i in side-ventures portal posts projects; do
 	# Process MD files into HTML via Pug
 	for file in "${TMP_REPO}"/"${i}"/*; do
 		DEST="${PUBLIC}/${i}/"
-		node MD2HTML.js "${file}" "${DEST}"
+		node build/MD2HTML.js "${file}" "${DEST}"
 	done
 done
 # Render main pages
@@ -38,10 +38,10 @@ npx pug "$SRC/404.pug" --pretty --out "$PUBLIC"
 # Copy tags.json and generate tag pages
 cp "$TMP_REPO/tags.json" "$PUBLIC/tags/"
 echo "Generating tag pages..."
-node build-tags.js "$TMP_REPO"
+node build/build-tags.js "$TMP_REPO"
 
 # Generate category listings
-node build.js "$TMP_REPO"
+node build/build.js "$TMP_REPO"
 
 echo "Copying JS..."
 if [ "$(find "$SRC/js" -maxdepth 1 -name '*.js' | head -n 1)" ]; then
