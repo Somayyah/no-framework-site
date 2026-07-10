@@ -1,0 +1,29 @@
+// Shared base styles - loaded for all themes
+@font-face {
+  font-family: 'Electrolize';
+  src: url('/fonts/Electrolize-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Imprima';
+  src: url('/fonts/Imprima-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Font assignments - edit per theme via overrides
+body {
+  font-family: 'Imprima', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Electrolize', sans-serif;
+}
+
+code, pre {
+  font-family: monospace;
+}

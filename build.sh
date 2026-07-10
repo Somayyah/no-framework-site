@@ -9,7 +9,7 @@ if [ -d "$PUBLIC" ]; then
 	rm -rf $PUBLIC
 fi
 echo "Starting build..."
-for toplevel in js portal posts projects side-ventures tags; do
+for toplevel in portal posts projects side-ventures tags; do
 	mkdir -p $PUBLIC/$toplevel/
 done
 echo "Compiling SASS..."
@@ -43,11 +43,6 @@ node build/build-tags.js "$TMP_REPO"
 # Generate category listings
 node build/build.js "$TMP_REPO"
 
-echo "Copying JS..."
-if [ "$(find "$SRC/js" -maxdepth 1 -name '*.js' | head -n 1)" ]; then
-  cp "$SRC/js"/*.js "$PUBLIC/js/"
-fi
-cp "$SRC/index.js" "$PUBLIC/"
 echo "Copying assets..."
 rsync -a "$TMP_REPO/assets/" "$PUBLIC/"
 
