@@ -32,10 +32,19 @@ input[name="theme"],
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Famous College';
+  src: url('/fonts/famous_college/Famous%20College.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 // ---- Root defaults (fallback if no theme loaded) ----
 :root {
   --font-body:    'Imprima', sans-serif;
   --font-heading: 'Electrolize', sans-serif;
+  --font-title:   'Famous College', 'Electrolize', sans-serif;
   --font-mono:    'Courier New', monospace;
   --max-width:    720px;
 
@@ -81,6 +90,7 @@ main:has(.grid-home) {
   max-width: none;
   margin: 0;
   padding: 0;
+  overflow: hidden;
 }
 
 // ---- Typography ----
@@ -92,7 +102,13 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
-h1 { font-size: 2.2rem; letter-spacing: -0.02em; }
+h1 {
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  letter-spacing: 0.02em;
+  font-weight: 900;
+  color: var(--color-title);
+}
 h2 { font-size: 1.55rem; }
 h3 { font-size: 1.2rem; }
 h4 { font-size: 1.05rem; }

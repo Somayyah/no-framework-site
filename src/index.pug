@@ -15,9 +15,12 @@ block content
 			p Hey there!
 			p Welcome, here I write on anything comes to my mind from info-dumping to documenting my tech experiments in various fields like programming, reverse engineering and computer networking.
 			p If you like to read about how I build and break systems and learn by actually doing then you've come to the right place!
+			include html/includes/_home-saying
 			include html/includes/_home-posts
 		label.col-resize-btn(for="col-resize" aria-label="Resize columns")
 			span.arrow-left &lt;
 			span.arrow-right &gt;
 		aside.home-right
 			include html/includes/_home-right
+	script.
+		(function(){var l=document.querySelector('.home-left');var r=document.querySelector('.home-right');var g=document.querySelector('.grid-home');var b=document.querySelector('.col-resize-btn');function u(s){var m=s.scrollHeight-s.clientHeight;if(m<=0){g.style.setProperty('--scroll-y','0px');return}var p=s.scrollTop/m;var h=s===l?l.clientHeight:r.clientHeight;var range=h-b.offsetHeight;var y=p*range;g.style.setProperty('--scroll-y',Math.max(0,Math.min(y,range))+'px')}l.addEventListener('scroll',function(){u(l)});r.addEventListener('scroll',function(){u(r)});u(l)})()

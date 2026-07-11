@@ -10,6 +10,7 @@
   --color-border:   #dddddd;
   --color-code-bg:  #f8f8f8;
   --color-nav-bg:   #ffffff;
+  --color-title:    #b22222;
 }
 
 // Dark mode
@@ -22,4 +23,5 @@ html:has(#dark-mode:checked) {
   --color-border:   #374151;
   --color-code-bg:  #1f2937;
   --color-nav-bg:   #111827;
+  --color-title:    #ff6b6b;
 }

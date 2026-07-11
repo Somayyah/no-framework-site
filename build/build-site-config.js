@@ -9,6 +9,8 @@ const footerOut = "src/html/includes/footer.pug";
 const homeRightOut = "src/html/includes/_home-right.pug";
 const navLinksOut = "src/html/includes/_nav-links.pug";
 const homePostsOut = "src/html/includes/_home-posts.pug";
+const homeSayingOut = "src/html/includes/_home-saying.pug";
+const homeCowsayOut = "src/html/includes/_home-cowsay.pug";
 
 const matter = require("gray-matter");
 
@@ -51,19 +53,9 @@ footerPug += T + T + "summary\n";
 footerPug += T + T + T + "span.arr-up ^\n";
 footerPug += T + T + T + "span.arr-down ⌄\n";
 footerPug += T + T + ".footer-content\n";
-const social = config.social || [];
-if (social.length > 0) {
-  footerPug += T + T + T + "ul.social-links\n";
-  for (const s of social) {
-    const safeUrl = s.url.replace(/"/g, "&quot;");
-    const safeName = (s.name || "").replace(/"/g, "&quot;");
-    footerPug += T + T + T + T + "li\n";
-    footerPug += T + T + T + T + T + `a(href="${safeUrl}" aria-label="${safeName}" title="${safeName}")\n`;
-    footerPug += T + T + T + T + T + T + `i(class="${s.icon}")\n`;
-  }
-}
 if (config.footer) {
-  footerPug += T + T + T + `p ${config.footer}\n`;
+  const footerText = config.footer.replace(/\{year\}/g, new Date().getFullYear());
+  footerPug += T + T + T + `p ${footerText}\n`;
 }
 
 fs.writeFileSync(footerOut, footerPug);
@@ -113,6 +105,15 @@ if (config.social && config.social.length > 0) {
     homeRightPug += `    li.rss-link: a(href="/rss.xml" aria-label="RSS Feed" title="RSS Feed")\n`;
     homeRightPug += `      i(class="fa-solid fa-rss")\n`;
   }
+}
+
+if (config.cowsay) {
+  homeRightPug += `section.contact-me\n`;
+  homeRightPug += `  h2 Get in Touch\n`;
+  homeRightPug += `  p Have something to say? Send an email —\n`;
+  homeRightPug += `  a.contact-link(href=\"mailto:watari@techwebunraveled.xyz\") watari@techwebunraveled.xyz\n`;
+  homeRightPug += `  p.contact-note You can encrypt your message using the GPG key above.\n`;
+  homeRightPug += `include _home-cowsay\n`;
 }
 
 fs.writeFileSync(homeRightOut, homeRightPug);
@@ -182,5 +183,75 @@ if (fs.existsSync(postsDir)) {
 }
 
 fs.writeFileSync(homePostsOut, postsPug);
+
+//
+// _home-saying.pug — ASCII art: "ANY FOOL CAN MAKE..."
+//
+let sayingPug = "";
+if (config.saying) {
+  const lines = [
+    " █████  ███    ██ ██    ██     ███████  ██████   ██████  ██           ██████  █████  ███    ██     ███    ███  █████  ██   ██ ███████     ███████  ██████  ███    ███ ███████ ████████ ██   ██ ██ ███    ██  ██████  ",
+    "██   ██ ████   ██  ██  ██      ██      ██    ██ ██    ██ ██          ██      ██   ██ ████   ██     ████  ████ ██   ██ ██  ██  ██          ██      ██    ██ ████  ████ ██         ██    ██   ██ ██ ████   ██ ██       ",
+    "███████ ██ ██  ██   ████       █████   ██    ██ ██    ██ ██          ██      ███████ ██ ██  ██     ██ ████ ██ ███████ █████   █████       ███████ ██    ██ ██ ████ ██ █████      ██    ███████ ██ ██ ██  ██ ██   ███ ",
+    "██   ██ ██  ██ ██    ██        ██      ██    ██ ██    ██ ██          ██      ██   ██ ██  ██ ██     ██  ██  ██ ██   ██ ██  ██  ██               ██ ██    ██ ██  ██  ██ ██         ██    ██   ██ ██ ██  ██ ██ ██    ██ ",
+    "██   ██ ██   ████    ██        ██       ██████   ██████  ███████      ██████ ██   ██ ██   ████     ██      ██ ██   ██ ██   ██ ███████     ███████  ██████  ██      ██ ███████    ██    ██   ██ ██ ██   ████  ██████  ",
+    "                                                                                                                                                                                                                     ",
+    "                                                                                                                                                                                                                     ",
+    "                         ██████  ██████  ███    ███ ██████  ██      ██  ██████  █████  ████████ ███████ ██████         ██ ████████     ████████  █████  ██   ██ ███████ ███████      █████                           ",
+    "                        ██      ██    ██ ████  ████ ██   ██ ██      ██ ██      ██   ██    ██    ██      ██   ██        ██    ██           ██    ██   ██ ██  ██  ██      ██          ██   ██                          ",
+    "                        ██      ██    ██ ██ ████ ██ ██████  ██      ██ ██      ███████    ██    █████   ██   ██        ██    ██           ██    ███████ █████   █████   ███████     ███████                          ",
+    "                        ██      ██    ██ ██  ██  ██ ██      ██      ██ ██      ██   ██    ██    ██      ██   ██        ██    ██           ██    ██   ██ ██  ██  ██           ██     ██   ██                          ",
+    "                         ██████  ██████  ██      ██ ██      ███████ ██  ██████ ██   ██    ██    ███████ ██████  ██     ██    ██           ██    ██   ██ ██   ██ ███████ ███████     ██   ██                          ",
+    "                                                                                                                                                                                                                     ",
+    "                                                                                                                                                                                                                     ",
+    "                     ██████  ███████ ███    ██ ██ ██    ██ ███████     ████████  ██████      ███    ███  █████  ██   ██ ███████     ██ ████████     ███████ ██ ███    ███ ██████  ██      ███████                    ",
+    "                    ██       ██      ████   ██ ██ ██    ██ ██             ██    ██    ██     ████  ████ ██   ██ ██  ██  ██          ██    ██        ██      ██ ████  ████ ██   ██ ██      ██                         ",
+    "                    ██   ███ █████   ██ ██  ██ ██ ██    ██ ███████        ██    ██    ██     ██ ████ ██ ███████ █████   █████       ██    ██        ███████ ██ ██ ████ ██ ██████  ██      █████                      ",
+    "                    ██    ██ ██      ██  ██ ██ ██ ██    ██      ██        ██    ██    ██     ██  ██  ██ ██   ██ ██  ██  ██          ██    ██             ██ ██ ██  ██  ██ ██      ██      ██                         ",
+    "                     ██████  ███████ ██   ████ ██  ██████  ███████        ██     ██████      ██      ██ ██   ██ ██   ██ ███████     ██    ██        ███████ ██ ██      ██ ██      ███████ ███████                    ",
+  ];
+  sayingPug += `pre.saying\n`;
+  for (const l of lines) {
+    sayingPug += `  | ${l}\n`;
+  }
+}
+fs.writeFileSync(homeSayingOut, sayingPug);
+
+//
+// _home-cowsay.pug — turtle/cowsay ASCII art
+//
+let cowsayPug = "";
+if (config.cowsay) {
+  const lines = [
+    " _________________________________________",
+    "( Fines mean its legal for those who can )",
+    "( afford it                               )",
+    " -----------------------------------------",
+    "   o         ,        ,",
+    "    o       /(        )`",
+    "     o      \\ \\___   / |",
+    "            /- _  `-/  '",
+    "           (/\\/ \\ \\   /\\",
+    "           / /   | `    \\",
+    "           O O   ) /    |",
+    "           `-^--'`<     '",
+    "          (_.)  _  )   /",
+    "           `.___/`    /",
+    "             `-----' /",
+    "<----.     __ / __   \\",
+    "<----|====O)))==) \\) /====",
+    "<----'    `--' `.__,' \\",
+    "             |        |",
+    "              \\       /",
+    "        ______( (_  / \\______",
+    "      ,'  ,-----'   |        \\",
+    "      `--{__________)        \\/",
+  ];
+  cowsayPug += `pre.cowsay\n`;
+  for (const l of lines) {
+    cowsayPug += `  | ${l}\n`;
+  }
+}
+fs.writeFileSync(homeCowsayOut, cowsayPug);
 
 console.log("Site config generated");

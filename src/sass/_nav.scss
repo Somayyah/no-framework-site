@@ -55,11 +55,11 @@ nav {
   }
 
   a.active {
-    background: var(--color-accent);
+    background: var(--color-title);
     color: #fff;
     font-weight: bold;
     &:hover {
-      background: var(--color-accent);
+      background: var(--color-title);
       color: #fff;
     }
   }

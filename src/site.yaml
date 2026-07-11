@@ -1,8 +1,10 @@
 title: Techweb Unraveled
 tagline: One thread at a time
 site_url: https://cautious-decision2342325.surge.sh
-footer: "© 2025 watari@techwebunraveled.xyz"
+footer: "© {year} suma11aaa@tutamail.com"
 rss: true
+saying: true
+cowsay: true
 logo: /images/logo.webp
 avatar: /images/logo.webp
 gpg_key: assets/gpg-public-key.asc
@@ -42,7 +44,7 @@ social:
     url: https://www.youtube.com/@sumaiiaaa-o5n
     icon: fa-brands fa-youtube
   - name: Email
-    url: mailto:watari@techwebunraveled.xyz
+    url: mailto:suma11aaa@tutamail.com
     icon: fa-solid fa-envelope
   - name: Bluesky
     url: https://bsky.app/profile/watariuiuiuizifa.bsky.social
