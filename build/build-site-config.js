@@ -108,10 +108,14 @@ if (config.social && config.social.length > 0) {
 }
 
 if (config.cowsay) {
+  const emailAddr = (config.social || []).find(s => s.name === 'Email')?.url?.replace('mailto:', '') || '';
+  const emailHtml = emailAddr
+    ? `  a.contact-link(href="mailto:${emailAddr}") ${emailAddr}\n`
+    : '';
   homeRightPug += `section.contact-me\n`;
   homeRightPug += `  h2 Get in Touch\n`;
   homeRightPug += `  p Have something to say? Send an email —\n`;
-  homeRightPug += `  a.contact-link(href=\"mailto:watari@techwebunraveled.xyz\") watari@techwebunraveled.xyz\n`;
+  homeRightPug += emailHtml;
   homeRightPug += `  p.contact-note You can encrypt your message using the GPG key above.\n`;
   homeRightPug += `include _home-cowsay\n`;
 }
