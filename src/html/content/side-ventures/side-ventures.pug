@@ -2,11 +2,14 @@ extends ../../../layout
 
 block vars
 	- var title = "Side Ventures"
+	- var page = "side-ventures"
 
 block content
 	h1 Side Ventures
 	p Here I write about things other than IT
-	ul
-		each file in list
-			- var linkname = file.replace('.html', '').replace(/_/g, ' ')
-			li: a(href=`/side-ventures/${file}`) #{linkname}
+	ol.post-list
+		each item in list
+			li.post-item
+				a(href=`/side-ventures/${item.file}`) #{item.title}
+				if item.date
+					span.date #{item.date}

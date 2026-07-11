@@ -1,0 +1,10 @@
+title: Techweb Unraveled
+tagline: One thread at a time
+footer: "© 2025 watari@techwebunraveled.xyz"
+social:
+  - name: GitHub
+    url: https://github.com/Somayyah
+    icon: fa-brands fa-github
+  - name: Email
+    url: mailto:watari@techwebunraveled.xyz
+    icon: fa-solid fa-envelope

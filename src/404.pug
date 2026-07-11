@@ -1,2 +1,10 @@
-p This page doesn’t exist, or does it?
-a(href="/") Try going home before it notices you.
+extends layout.pug
+
+block vars
+  - var title = "404 — Not Found"
+  - var page = ""
+
+block content
+  h1 Page Not Found
+  p This page doesn't exist, or does it?
+  a(href="/") Go home before it notices you.

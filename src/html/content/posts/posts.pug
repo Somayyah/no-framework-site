@@ -2,11 +2,14 @@ extends ../../../layout
 
 block vars
 	- var title = "Posts"
+	- var page = "posts"
 	
 block content
-	h1 posts
+	h1 Posts
 	p Here you can see my posts in chronological order
-	ul
-		each file in list
-			- var linkname = file.replace('.html', '').replace(/_/g, ' ')
-			li: a(href=`/posts/${file}`) #{linkname}
+	ol.post-list
+		each item in list
+			li.post-item
+				a(href=`/posts/${item.file}`) #{item.title}
+				if item.date
+					span.date #{item.date}

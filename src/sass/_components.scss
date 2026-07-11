@@ -1,0 +1,162 @@
+// ---- Code ----
+code {
+  background: var(--color-code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+  }
+}
+
+// ---- Tables ----
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.95em;
+}
+th, td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+th {
+  background: var(--color-bg-alt);
+  font-family: var(--font-heading);
+}
+
+// ---- Blockquotes ----
+blockquote {
+  border-left: 3px solid var(--color-accent);
+  margin: 1rem 0;
+  padding: 0.5rem 0 0.5rem 1rem;
+  background: var(--color-bg-alt);
+  border-radius: 0 6px 6px 0;
+}
+
+// ---- Post meta ----
+.meta {
+  color: var(--color-text-alt);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 1.2rem;
+  font-weight: 400;
+}
+
+.description {
+  color: var(--color-text-alt);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.tags {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-text-alt);
+  a { margin-left: 0.25rem; }
+}
+
+.tag-description {
+  color: var(--color-text-alt);
+  margin-bottom: 1rem;
+}
+
+// ---- Post list (listing pages) ----
+.post-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.post-item {
+  margin: 0.5rem 0;
+  .date {
+    color: var(--color-text-alt);
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+    white-space: nowrap;
+  }
+}
+
+// ---- Homepage header ----
+.home-header {
+  text-align: center;
+  padding: 3rem 1rem 1rem;
+  h1 { margin-top: 0; }
+}
+
+// ---- Tag cloud ----
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  list-style: none;
+  padding: 0;
+}
+
+.tag-btn {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+// ---- Footer ----
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--color-text-alt);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  list-style: none;
+  padding: 0;
+  a {
+    color: var(--color-text-alt);
+    font-size: 1.2rem;
+    transition: color 0.15s;
+    &:hover {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+  }
+}
+
+// ---- Goat diagrams ----
+.goat-diagram {
+  margin: 1.5rem 0;
+  text-align: center;
+  svg { max-width: 100%; height: auto; }
+}

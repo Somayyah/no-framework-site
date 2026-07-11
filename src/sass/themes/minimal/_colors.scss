@@ -1,0 +1,25 @@
+// Minimal — light + dark color schema
+
+// Light (default)
+:root {
+  --color-bg:       #ffffff;
+  --color-bg-alt:   #f5f5f5;
+  --color-text:     #222222;
+  --color-text-alt: #555555;
+  --color-accent:   #1a73e8;
+  --color-border:   #dddddd;
+  --color-code-bg:  #f8f8f8;
+  --color-nav-bg:   #ffffff;
+}
+
+// Dark mode
+html:has(#dark-mode:checked) {
+  --color-bg:       #111827;
+  --color-bg-alt:   #1f2937;
+  --color-text:     #e5e7eb;
+  --color-text-alt: #9ca3af;
+  --color-accent:   #60a5fa;
+  --color-border:   #374151;
+  --color-code-bg:  #1f2937;
+  --color-nav-bg:   #111827;
+}

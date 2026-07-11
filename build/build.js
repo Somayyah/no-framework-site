@@ -7,9 +7,9 @@ const dist = "public/";
 const contentDir = process.argv[2] || "/tmp/content-repo";
 const dirs = ["posts", "portal", "projects", "side-ventures", "tags"];
 
-// Build a map of filename -> date from MD frontmatter
-function buildDateMap() {
-  const dateMap = {};
+// Build a map of filename -> { title, date } from MD frontmatter
+function buildMetaMap() {
+  const metaMap = {};
   for (const cat of ["posts", "portal", "projects", "side-ventures"]) {
     const catDir = path.join(contentDir, cat);
     if (!fs.existsSync(catDir)) continue;
@@ -18,14 +18,15 @@ function buildDateMap() {
       const raw = fs.readFileSync(path.join(catDir, f), 'utf8');
       const { data: fm } = matter(raw);
       const htmlName = path.basename(f, '.md') + '.html';
+      const title = fm.title || '';
       const date = fm.date ? new Date(fm.date).toISOString().split('T')[0] : '';
-      dateMap[htmlName] = date;
+      metaMap[htmlName] = { title, date };
     }
   }
-  return dateMap;
+  return metaMap;
 }
 
-const dateMap = buildDateMap();
+const metaMap = buildMetaMap();
 
 let files = {
   "posts" : [], 
@@ -45,19 +46,30 @@ for (let i = 0; i < dirs.length; i++) {
       files[dir] = [];
     } else {
       for(let j = 0; j < files_list.length; j++) {
-        if (files_list[j].endsWith('.html') && files_list[j] != dir + ".html" && !files_list[j].startsWith('_')) {
-          files[dir].push(files_list[j]);
+        const f = files_list[j];
+        if (f.endsWith('.html') && f != dir + ".html" && !f.startsWith('_')) {
+          if (dir === "tags") {
+            files[dir].push(f);
+          } else {
+            const meta = metaMap[f] || {};
+            const title = meta.title || f.replace('.html', '').replace(/_/g, ' ');
+            const date = meta.date || '';
+            files[dir].push({ file: f, title, date });
+          }
         }
       }
-      // Sort by date descending (newest first), then alphabetically for same-date
-      files[dir].sort((a, b) => {
-        const da = dateMap[a] || '';
-        const db = dateMap[b] || '';
-        if (da && db && da !== db) return db.localeCompare(da);
-        if (da && !db) return -1;
-        if (!da && db) return 1;
-        return a.localeCompare(b);
-      });
+      if (dir !== "tags") {
+        files[dir].sort((a, b) => {
+          const da = a.date || '';
+          const db = b.date || '';
+          if (da && db && da !== db) return db.localeCompare(da);
+          if (da && !db) return -1;
+          if (!da && db) return 1;
+          return a.title.localeCompare(b.title);
+        });
+      } else {
+        files[dir].sort();
+      }
     }
     
     completed++;

@@ -77,6 +77,7 @@ const category = destParts[destParts.length - 2];
 // Create wrapper Pug template
 const pugContent = `extends ../../../layout.pug
 block vars
+  - var page = "${category}"
   - var title = "${title.replace(/"/g, '\\"')}"
   - var date = "${date}"
   - var description = "${description.replace(/"/g, '\\"')}"
@@ -84,9 +85,9 @@ block content
   article.post
     h1= title
     .meta
-      span.date Published: #{date}
+      time(datetime=date) Published: #{date}
     p.description= description
-    .post-body
+    section.post-body
       != contentHtml
     != tagsHtml
 `;

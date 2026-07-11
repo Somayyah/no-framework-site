@@ -2,14 +2,15 @@ extends ../../../layout
 
 block vars
 	- var title = "Tags"
+	- var page = "tags"
 
 block content
 	h1 Tags
 	p Search posts by tags and topics!!
 	if list && list.length
-		ul
+		ul.tag-cloud
 			each file in list
 				- var tagname = file.replace('.html', '')
-				li: a(href=`/tags/${file}`) #{tagname}
+				li: a.tag-btn(href=`/tags/${file}`) #{tagname}
 	else
 		p No tags found.

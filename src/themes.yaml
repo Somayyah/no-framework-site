@@ -1,0 +1,4 @@
+themes:
+  - id: minimal
+    name: Minimal
+    has_dark: true

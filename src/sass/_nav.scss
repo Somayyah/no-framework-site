@@ -1,0 +1,104 @@
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  background: var(--color-nav-bg);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  a {
+    display: inline-block;
+    color: var(--color-text);
+    white-space: nowrap;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+    &:hover {
+      color: var(--color-accent);
+      background: var(--color-bg-alt);
+    }
+  }
+
+  a.active {
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: bold;
+    &:hover {
+      background: var(--color-accent);
+      color: #fff;
+    }
+  }
+}
+
+// ---- Theme picker ----
+.theme-picker {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+
+  summary {
+    list-style: none;
+    color: var(--tp-summary-color);
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--tp-summary-border);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    &:hover { color: var(--tp-summary-hover); }
+    &::-webkit-details-marker { display: none; }
+    &::marker { content: none; }
+  }
+
+  .theme-panel {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 0.4rem;
+    background: var(--tp-panel-bg);
+    border: 1px solid var(--tp-panel-border);
+    border-radius: 6px;
+    padding: 0.5rem 0;
+    min-width: 150px;
+    box-shadow: var(--tp-panel-shadow);
+    z-index: 100;
+    list-style: none;
+  }
+
+  .theme-panel li {
+    display: block;
+  }
+
+  label {
+    display: block;
+    padding: 0.35rem 1rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--tp-label-color);
+    &:hover { background: var(--tp-label-hover-bg); }
+  }
+
+  .dark-toggle {
+    border-top: 1px solid var(--tp-divider);
+    margin-top: 0.3rem;
+    padding-top: 0.5rem;
+  }
+}
+
+// Show dark mode state in picker
+html:has(#dark-mode:checked) .theme-picker .dark-toggle {
+  color: var(--tp-dark-active);
+}

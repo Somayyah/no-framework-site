@@ -1,15 +1,12 @@
-nav(role="navigation" aria-label="Main" aria-current="page")
-	a(href="/") Home
-	|   [
-	a(href="/posts/posts.html") Posts
-	| ] [
-	a(href="/tags/tags.html") Tags
-	| ] [
-	a(href="/projects/projects.html") Projects
-	| ] [
-	a(href="/portal/portal.html") Portal
-	| ] [
-	a(href="https://github.com/Somayyah") GitHub
-	| ] [
-	a(href="/side-ventures/side-ventures.html") Side-Ventures
-	| ]
+include _theme-inputs
+
+nav(role="navigation" aria-label="Main")
+  ul.nav-links
+    li: a(href="/" class=(page === "home" ? "active" : "")) Home
+    li: a(href="/posts/posts.html" class=(page === "posts" ? "active" : "")) Posts
+    li: a(href="/tags/tags.html" class=(page === "tags" ? "active" : "")) Tags
+    li: a(href="/projects/projects.html" class=(page === "projects" ? "active" : "")) Projects
+    li: a(href="/portal/portal.html" class=(page === "portal" ? "active" : "")) Portal
+    li: a(href="https://github.com/Somayyah") GitHub
+    li: a(href="/side-ventures/side-ventures.html" class=(page === "side-ventures" ? "active" : "")) Side-Ventures
+  include _theme-dropdown

@@ -1,9 +1,13 @@
 extends layout.pug
 
+block vars
+	- var page = "home"
+	- var title = siteTitle
+
 block header
-	header
-		h1 Techweb Unraveled
-		h2 One thread at a time
+	header.home-header
+		h1= siteTitle
+		h2= siteTagline
 
 block content
 	section
