@@ -15,7 +15,7 @@ done
 echo "Generating theme controls from themes.yaml..."
 node build/build-themes.js
 echo "Generating site config from site.yaml..."
-node build/build-site-config.js
+node build/build-site-config.js "$TMP_REPO"
 echo "Compiling SASS..."
 npx sass "$SRC/sass/main.scss" "$PUBLIC/css/main.css" --no-source-map
 GHRepo="https://www.github.com/somayyah/content.git"
@@ -46,6 +46,10 @@ node build/build-tags.js "$TMP_REPO"
 
 # Generate category listings
 node build/build.js "$TMP_REPO"
+
+# Generate RSS feed
+echo "Generating RSS feed..."
+node build/build-rss.js "$TMP_REPO"
 
 echo "Copying assets..."
 rsync -a "$TMP_REPO/assets/" "$PUBLIC/"

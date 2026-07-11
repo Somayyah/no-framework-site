@@ -4,14 +4,20 @@ block vars
 	- var page = "home"
 	- var title = siteTitle
 
-block header
-	header.home-header
-		h1= siteTitle
-		h2= siteTagline
-
 block content
-	section
-		p Hey there!
-		p Welcome, here I write on anything comes to my mind from info-dumping to documenting my tech experiments in various fields like programming, reverse engineering and computer networking. 
-		p If you like to read about how I build and break systems and learn by actually doing then you've come to the right place!
-
+	input(type="checkbox" id="col-resize" checked)
+	.grid-home
+		section.home-left
+			if siteAvatar
+				img.avatar(src=siteAvatar alt=siteTitle width="96" height="96")
+			h1= siteTitle
+			h2= siteTagline
+			p Hey there!
+			p Welcome, here I write on anything comes to my mind from info-dumping to documenting my tech experiments in various fields like programming, reverse engineering and computer networking.
+			p If you like to read about how I build and break systems and learn by actually doing then you've come to the right place!
+			include html/includes/_home-posts
+		label.col-resize-btn(for="col-resize" aria-label="Resize columns")
+			span.arrow-left &lt;
+			span.arrow-right &gt;
+		aside.home-right
+			include html/includes/_home-right

@@ -62,17 +62,25 @@ body {
   font-family: var(--font-body);
   background: var(--color-bg);
   color: var(--color-text);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr;
 }
 
 main {
-  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   max-width: var(--max-width);
   width: 100%;
   margin: 0 auto;
   padding: 2rem 1rem 4rem;
+}
+
+main:has(.grid-home) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
 // ---- Typography ----

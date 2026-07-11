@@ -1,12 +1,11 @@
 include _theme-inputs
 
 nav(role="navigation" aria-label="Main")
+  if siteLogo
+    a.site-logo(href="/"): img(src=siteLogo alt=siteTitle width="32" height="32")
+  else
+    a.site-logo.site-logo-placeholder(href="/" aria-label=siteTitle)
   ul.nav-links
     li: a(href="/" class=(page === "home" ? "active" : "")) Home
-    li: a(href="/posts/posts.html" class=(page === "posts" ? "active" : "")) Posts
-    li: a(href="/tags/tags.html" class=(page === "tags" ? "active" : "")) Tags
-    li: a(href="/projects/projects.html" class=(page === "projects" ? "active" : "")) Projects
-    li: a(href="/portal/portal.html" class=(page === "portal" ? "active" : "")) Portal
-    li: a(href="https://github.com/Somayyah") GitHub
-    li: a(href="/side-ventures/side-ventures.html" class=(page === "side-ventures" ? "active" : "")) Side-Ventures
+    include _nav-links
   include _theme-dropdown

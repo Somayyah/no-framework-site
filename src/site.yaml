@@ -1,10 +1,49 @@
 title: Techweb Unraveled
 tagline: One thread at a time
+site_url: https://cautious-decision2342325.surge.sh
 footer: "© 2025 watari@techwebunraveled.xyz"
-social:
+rss: true
+logo: /images/logo.webp
+avatar: /images/logo.webp
+gpg_key: assets/gpg-public-key.asc
+gpg_fingerprint: ""
+
+nav:
+  - name: Posts
+    url: /posts/posts.html
+    page: posts
+    icon: fa-solid fa-newspaper
+  - name: Tags
+    url: /tags/tags.html
+    page: tags
+    icon: fa-solid fa-tags
+  - name: Projects
+    url: /projects/projects.html
+    page: projects
+    icon: fa-solid fa-diagram-project
+  - name: Portal
+    url: /portal/portal.html
+    page: portal
+    icon: fa-solid fa-key
   - name: GitHub
     url: https://github.com/Somayyah
+    external: true
     icon: fa-brands fa-github
+  - name: Side Ventures
+    url: /side-ventures/side-ventures.html
+    page: side-ventures
+    icon: fa-solid fa-seedling
+
+social:
+  - name: Twitter
+    url: https://twitter.com/mohd_somayyah
+    icon: fa-brands fa-x-twitter
+  - name: YouTube
+    url: https://www.youtube.com/@sumaiiaaa-o5n
+    icon: fa-brands fa-youtube
   - name: Email
     url: mailto:watari@techwebunraveled.xyz
     icon: fa-solid fa-envelope
+  - name: Bluesky
+    url: https://bsky.app/profile/watariuiuiuizifa.bsky.social
+    icon: fa-brands fa-bluesky
