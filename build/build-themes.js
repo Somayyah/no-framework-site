@@ -54,7 +54,7 @@ fs.writeFileSync(dropdownOut, dropdownPug);
 //
 // _themes-import.scss
 //
-const importLines = themes.map((t) => `@use 'themes/${t.id}/index';`).join("\n");
+const importLines = themes.map((t) => `@forward 'themes/${t.id}/index';`).join("\n");
 fs.writeFileSync(importsOut, importLines + "\n");
 
 console.log(

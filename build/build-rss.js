@@ -7,6 +7,10 @@ const configPath = "src/site.yaml";
 const contentDir = process.argv[2] || "/tmp/content-repo";
 const rssOut = "public/rss.xml";
 
+function sanitizeFilename(name) {
+  return name.replace(/[\s]+/g, '-');
+}
+
 const config = yaml.load(fs.readFileSync(configPath, "utf8"));
 if (!config.rss) {
   console.log("RSS disabled in site.yaml — skipping");
@@ -19,7 +23,14 @@ const siteDesc = config.tagline || "";
 
 function toRSSDate(dateStr) {
   const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return "";
   return d.toUTCString();
+}
+
+function isValidDate(dateStr) {
+  if (!dateStr) return false;
+  const d = new Date(dateStr);
+  return !isNaN(d.getTime());
 }
 
 // Collect posts
@@ -34,24 +45,29 @@ if (fs.existsSync(postsDir)) {
     const title = fm.title || path.basename(f, ".md").replace(/_/g, " ");
     const date = fm.date ? String(fm.date) : "";
     const desc = fm.description || "";
-    const slug = path.basename(f, ".md") + ".html";
+    const slug = sanitizeFilename(path.basename(f, ".md")) + ".html";
     posts.push({ title, date, desc, slug });
   }
 }
 
-posts.sort((a, b) => (b.date).localeCompare(a.date));
+posts.sort((a, b) => {
+  const da = isValidDate(a.date) ? new Date(a.date).getTime() : 0;
+  const db = isValidDate(b.date) ? new Date(b.date).getTime() : 0;
+  return db - da;
+});
 const recent = posts.slice(0, 20);
 
 const items = recent
   .map((p) => {
     const url = `${siteUrl}/posts/${p.slug}`;
-    const pubDate = p.date ? toRSSDate(p.date) : "";
+    const pubDate = isValidDate(p.date) ? toRSSDate(p.date) : "";
     const desc = p.desc
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
+    const safeTitle = p.title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     return `    <item>
-      <title>${p.title.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>
+      <title>${safeTitle}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${pubDate}</pubDate>

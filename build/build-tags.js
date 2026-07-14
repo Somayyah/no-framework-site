@@ -8,6 +8,14 @@ const dist = "public/";
 const tagDir = dist + "tags";
 const templatePath = "src/html/content/tags/tag-page.pug";
 
+function sanitizeFilename(name) {
+  return name.replace(/[\s]+/g, '-');
+}
+
+function slugify(str) {
+  return str.toLowerCase().replace(/[\s]+/g, "-").replace(/[^a-z0-9-]/g, "");
+}
+
 // Read tags.json for metadata
 let tagsMeta = {};
 const tagsJsonPath = path.join(contentDir, "tags.json");
@@ -33,10 +41,10 @@ for (const cat of categories) {
 
     const title = fm.title || path.basename(file, ".md").replace(/_/g, " ");
     const date = fm.date ? new Date(fm.date).toISOString().split("T")[0] : "";
-    const url = `/${cat}/${path.basename(file, ".md")}.html`;
+    const url = `/${cat}/${sanitizeFilename(path.basename(file, ".md"))}.html`;
 
     for (const tag of fm.tags) {
-      const slug = tag.toLowerCase().replace(/[\s/]+/g, "-").replace(/[^a-z0-9-]/g, "");
+      const slug = slugify(tag);
       if (!tagMap[slug]) tagMap[slug] = [];
       tagMap[slug].push({ title, date, url });
     }
@@ -54,7 +62,6 @@ fs.mkdirSync(tagDir, { recursive: true });
 for (const [slug, posts] of Object.entries(tagMap)) {
   let meta = tagsMeta[slug] || {};
   if (!meta.title) {
-    // Try case-insensitive and space-variant lookups
     const altKey = slug.replace(/-/g, ' ');
     for (const key of Object.keys(tagsMeta)) {
       if (key.toLowerCase() === slug.toLowerCase() ||
@@ -64,7 +71,7 @@ for (const [slug, posts] of Object.entries(tagMap)) {
       }
     }
   }
-  const tagTitle = meta.title || `${slug} | Techweb Unraveled`;
+  const tagTitle = meta.title || slug;
   const tagDescription = meta.description || "";
   const tagName = slug;
 

@@ -1,0 +1,10 @@
+// Cosmos — component overrides
+
+html:has(#theme-cosmos:checked) .theme-picker label[for="theme-cosmos"] {
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+html:has(#theme-cosmos:checked) .theme-picker .dark-toggle {
+  color: var(--color-accent);
+}

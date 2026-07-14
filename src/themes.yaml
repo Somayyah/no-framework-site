@@ -2,3 +2,6 @@ themes:
   - id: minimal
     name: Minimal
     has_dark: true
+  - id: cosmos
+    name: Cosmos
+    has_dark: true

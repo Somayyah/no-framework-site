@@ -11,6 +11,9 @@
   --color-code-bg:  #f8f8f8;
   --color-nav-bg:   #ffffff;
   --color-title:    #b22222;
+
+  --texture-dots:   radial-gradient(circle, #ddd 1px, transparent 1px);
+  --texture-size:   24px;
 }
 
 // Dark mode
@@ -24,4 +27,7 @@ html:has(#dark-mode:checked) {
   --color-code-bg:  #1f2937;
   --color-nav-bg:   #111827;
   --color-title:    #007FFF;
+
+  --texture-dots:   radial-gradient(circle, #374151 1px, transparent 1px);
+  --texture-size:   24px;
 }

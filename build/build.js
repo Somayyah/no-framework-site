@@ -2,10 +2,22 @@ const fs = require("fs");
 const pug = require('pug');
 const path = require('path');
 const matter = require('gray-matter');
+const yaml = require('js-yaml');
 const pugPath = "src/html/content/";
 const dist = "public/";
 const contentDir = process.argv[2] || "/tmp/content-repo";
 const dirs = ["posts", "portal", "projects", "side-ventures", "tags"];
+
+function sanitizeFilename(name) {
+  return name.replace(/[\s]+/g, '-');
+}
+
+const configPath = path.resolve('src/site.yaml');
+let siteUrl = 'https://cautious-decision2342325.surge.sh';
+if (fs.existsSync(configPath)) {
+  const config = yaml.load(fs.readFileSync(configPath, 'utf8'));
+  siteUrl = config.site_url || siteUrl;
+}
 
 // Build a map of filename -> { title, date } from MD frontmatter
 function buildMetaMap() {
@@ -17,7 +29,7 @@ function buildMetaMap() {
     for (const f of mdFiles) {
       const raw = fs.readFileSync(path.join(catDir, f), 'utf8');
       const { data: fm } = matter(raw);
-      const htmlName = path.basename(f, '.md') + '.html';
+      const htmlName = sanitizeFilename(path.basename(f, '.md')) + '.html';
       const title = fm.title || '';
       const date = fm.date ? new Date(fm.date).toISOString().split('T')[0] : '';
       metaMap[htmlName] = { title, date };
@@ -90,7 +102,6 @@ for (let i = 0; i < dirs.length; i++) {
 }
 
 const generateSitemap = () => {
-  const siteUrl = 'https://cautious-decision2342325.surge.sh';  // Change this to your domain
   const dirs = ['posts', 'projects', 'side-ventures', 'portal', 'tags'];
   
   let urls = [
@@ -109,7 +120,7 @@ const generateSitemap = () => {
     const dirPath = `public/${dir}`;
     if (fs.existsSync(dirPath)) {
       fs.readdirSync(dirPath)
-        .filter(f => f.endsWith('.html') && f !== `${dir}.html`)
+        .filter(f => f.endsWith('.html') && f !== `${dir}.html` && !f.startsWith('_'))
         .forEach(file => {
           urls.push({
             loc: `/${dir}/${file}`,

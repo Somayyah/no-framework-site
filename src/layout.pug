@@ -2,25 +2,44 @@ doctype html
 
 include html/includes/_site-vars
 
+block vars
+  - var page = ""
+  - var description = siteTagline || ""
+  - var pageUrl = ""
+  - var canonical = ""
+
 html(lang="en" data-theme="light")
-	block vars
-		- var page = ""
+  head
+    title= title || siteTitle || "Techweb Unraveled"
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    if description
+      meta(name="description" content=description)
+    if canonical
+      link(rel="canonical" href=canonical)
+    else if siteUrl
+      link(rel="canonical" href=siteUrl + (pageUrl || "/"))
+    meta(property="og:title" content=title || siteTitle)
+    if description
+      meta(property="og:description" content=description)
+    meta(property="og:url" content=canonical || siteUrl + (pageUrl || "/"))
+    meta(property="og:type" content="website")
+    meta(name="twitter:card" content="summary")
+    link(rel="icon" type="image/svg+xml" href="/favicon.svg")
+    link(rel="preload" href="/fonts/Electrolize-Regular.woff2" as="font" type="font/woff2" crossorigin)
+    link(rel="preload" href="/fonts/Imprima-Regular.woff2" as="font" type="font/woff2" crossorigin)
+    link(rel="stylesheet" href="/css/main.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
+    if hasRss
+      link(rel="alternate" type="application/rss+xml" title=siteTitle href="/rss.xml")
+    block head_extra
 
-	head
-		title= title || siteTitle || "Techweb Unraveled"
-		meta(charset="UTF-8")
-		meta(name="viewport" content="width=device-width, initial-scale=1")
-		link(rel="stylesheet" href="/css/main.css")
-		link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
-		if hasRss
-			link(rel="alternate" type="application/rss+xml" title=siteTitle href="/rss.xml")
+  body
+    a.skip-link(href="#main-content") Skip to content
+    include html/includes/nav
+    block header
 
-	body
+    main#main-content
+      block content
 
-		include html/includes/nav
-		block header
-
-		main
-			block content
-
-		include html/includes/footer
+    include html/includes/footer

@@ -98,7 +98,7 @@ if (config.social && config.social.length > 0) {
   for (const s of config.social) {
     const safeUrl = s.url.replace(/"/g, "&quot;");
     const safeName = (s.name || "").replace(/"/g, "&quot;");
-    homeRightPug += `    li: a(href="${safeUrl}" aria-label="${safeName}" title="${safeName}")\n`;
+    homeRightPug += `    li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}" title="${safeName}")\n`;
     homeRightPug += `      i(class="${s.icon}")\n`;
   }
   if (config.rss) {
@@ -136,14 +136,14 @@ for (const item of navItems) {
   if (icon) {
     // Icon only — hide text, show aria-label
     if (item.external) {
-      navPug += `li: a(href="${safeUrl}" aria-label="${safeName}") #[i(class="${icon}")]\n`;
+      navPug += `li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}") #[i(class="${icon}")]\n`;
     } else {
       navPug += `li: a(href="${safeUrl}" class=(page === "${pageId}" ? "active" : "") aria-label="${safeName}") #[i(class="${icon}")]\n`;
     }
   } else {
     // Text only
     if (item.external) {
-      navPug += `li: a(href="${safeUrl}") ${safeName}\n`;
+      navPug += `li: a(href="${safeUrl}" rel="noopener noreferrer") ${safeName}\n`;
     } else {
       navPug += `li: a(href="${safeUrl}" class=(page === "${pageId}" ? "active" : "")) ${safeName}\n`;
     }

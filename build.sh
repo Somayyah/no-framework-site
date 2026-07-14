@@ -53,6 +53,13 @@ node build/build-rss.js "$TMP_REPO"
 
 echo "Copying assets..."
 rsync -a "$TMP_REPO/assets/" "$PUBLIC/"
+rsync -a "src/assets/" "$PUBLIC/"
+
+# Clean up unused fonts
+rm -f "$PUBLIC/fonts/Realistic Nature.otf"
+rm -f "$PUBLIC/fonts/famous_college/Famous College Italic.ttf"
+rm -f "$PUBLIC/fonts/famous_college/Famous College Italic.otf"
+rm -f "$PUBLIC/fonts/famous_college/Famous College.ttf"
 
 echo "Copying robots.txt..."
 cp robots.txt "$PUBLIC/"
