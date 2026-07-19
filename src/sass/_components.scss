@@ -114,6 +114,10 @@ blockquote {
   padding: 1.5rem 3rem 3rem;
   text-align: center;
   &::-webkit-scrollbar { display: none; }
+
+  h1 {
+    font-size: 5.2rem;
+  }
 }
 
 .home-cards {

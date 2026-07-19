@@ -1,0 +1,238 @@
+// Deadbeef — Geocities 90s aesthetic
+
+@font-face {
+  font-family: 'Raw Notice';
+  src: url('/themes/deadbeef/fonts/raw_notice/Raw%20Notice.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cheese Milky';
+  src: url('/themes/deadbeef/fonts/cheese_milky/Cheese%20Milky.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Comic Neue Sans';
+  src: url('/themes/deadbeef/fonts/comicneuesansid/ComicNeueSansID.ttf') format('truetype');
+  font-display: swap;
+}
+
+.theme-bg {
+  display: none;
+}
+
+.theme-texture {
+  display: none;
+}
+
+.theme-backdrop {
+  display: none;
+}
+
+.theme-construction {
+  display: none;
+}
+
+.theme-header {
+  display: none;
+}
+
+html:has(#theme-deadbeef:checked) {
+  --font-body:    'Comic Neue Sans', 'Comic Sans MS', cursive, sans-serif;
+  --font-heading: 'Cheese Milky', 'Comic Neue Sans', cursive, sans-serif;
+  --font-title:   'Cheese Milky', 'Comic Neue Sans', cursive, sans-serif;
+
+  --color-bg:       #ffffff;
+  --color-bg-alt:   #ffe4b5;
+  --color-text:     #2a1a0a;
+  --color-text-alt: #6b4c2a;
+  --color-accent:   #e63946;
+  --color-border:   #c4a46c;
+  --color-code-bg:  #fff0d0;
+  --color-nav-bg:   #fff0d0;
+  --color-title:    #d90429;
+
+  --texture-dots:   radial-gradient(circle, rgba(180,130,60,0.2) 1px, transparent 1px);
+  --texture-size:   16px;
+
+  --tp-summary-color:       var(--color-text);
+  --tp-summary-border:      var(--color-border);
+  --tp-summary-hover:       var(--color-accent);
+  --tp-panel-bg:            var(--color-bg);
+  --tp-panel-border:        var(--color-border);
+  --tp-label-color:         var(--color-text);
+  --tp-label-hover-bg:      var(--color-bg-alt);
+  --tp-divider:             var(--color-border);
+  --tp-dark-active:         var(--color-accent);
+
+  .theme-bg {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    grid-template-columns: repeat(12, 1fr);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+
+    div {
+      background: transparent;
+    }
+  }
+
+  .theme-texture {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+    background-image: url('/themes/deadbeef/images/background_texture.png');
+    background-repeat: repeat;
+    background-size: auto;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  .theme-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    min-width: 560px;
+    background: #fff;
+    z-index: -1;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 100vh;
+      height: 12px;
+      background: url('/themes/deadbeef/images/divider1.gif') center / 100% 100% no-repeat;
+      image-rendering: pixelated;
+    }
+
+    &::before {
+      left: -6px;
+      transform-origin: left top;
+      transform: rotate(90deg);
+    }
+
+    &::after {
+      right: -6px;
+      transform-origin: right top;
+      transform: rotate(-90deg);
+    }
+
+    &::before { left: -16px; }
+    &::after  { right: -16px; }
+  }
+
+  .theme-construction {
+    display: block;
+    text-align: center;
+    margin-bottom: 1rem;
+
+    img {
+      image-rendering: pixelated;
+    }
+  }
+
+  .theme-header {
+    background: #fff;
+    border: none;
+    padding: 0.2rem 0;
+    margin-bottom: 0.25rem;
+    text-align: center;
+
+    .header-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h1 {
+      color: #e63946;
+      font-family: 'Raw Notice', 'Electrolize', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      text-shadow: 2px 2px 0 #8b0000;
+      margin: 0.15rem 0;
+
+      &::before,
+      &::after {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 120px;
+        height: 120px;
+        background: url('/themes/deadbeef/images/onlinenowheartred.gif') center / contain no-repeat;
+        image-rendering: pixelated;
+      }
+
+      &::before { margin-right: 0.5rem; }
+      &::after  { margin-left: 0.5rem; }
+    }
+
+     .cassette {
+      height: 56px;
+      width: auto;
+      image-rendering: pixelated;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .deadangel {
+      height: 64px;
+      width: auto;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+  }
+
+  main {
+    background: transparent;
+    border-left: none;
+  }
+
+  nav {
+    border-right: none;
+  }
+
+  footer {
+    background: #fff;
+    border-top: none;
+    position: relative;
+    padding: 0.6rem 3.5rem;
+    min-height: 36px;
+    color: #e63946;
+
+    .footer-content {
+      color: #e63946;
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 28px;
+      background: url('/themes/deadbeef/images/footer_stamp.png') center/contain no-repeat;
+      image-rendering: pixelated;
+    }
+
+    &::before { left: 4px; }
+    &::after  { right: 4px; }
+  }
+}

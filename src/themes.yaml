@@ -5,3 +5,6 @@ themes:
   - id: cosmos
     name: Cosmos
     has_dark: true
+  - id: deadbeef
+    name: Deadbeef
+    has_dark: false

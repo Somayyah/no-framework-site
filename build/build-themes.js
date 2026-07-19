@@ -22,12 +22,23 @@ const radioInputs = themes
 const hasDark = themes.some((t) => t.has_dark);
 
 let inputsPug = radioInputs;
+
+let scriptJs = "";
+scriptJs += `script.\n`;
+scriptJs += `  (function(){\n`;
+
+// theme persistence
+scriptJs += `    var t=document.querySelectorAll('input[name="theme"]');var s=localStorage.getItem('theme');if(s){var x=document.getElementById('theme-'+s);if(x)x.checked=true;}\n`;
+scriptJs += `    t.forEach(function(i){i.addEventListener('change',function(){if(i.checked)localStorage.setItem('theme',i.id.replace('theme-',''));})});\n`;
+
 if (hasDark) {
-  inputsPug += `
-input(type="checkbox" id="dark-mode")
-script.
-  (function(){var d=document.getElementById('dark-mode');if(localStorage.getItem('theme-dark')==='1')d.checked=true;d.addEventListener('change',function(){localStorage.setItem('theme-dark',d.checked?'1':'0')})})()`;
+  inputsPug += `\ninput(type="checkbox" id="dark-mode")\n`;
+  scriptJs += `    var d=document.getElementById('dark-mode');if(localStorage.getItem('theme-dark')==='1')d.checked=true;d.addEventListener('change',function(){localStorage.setItem('theme-dark',d.checked?'1':'0')});\n`;
 }
+
+scriptJs += `  })()`;
+
+inputsPug += scriptJs;
 
 fs.writeFileSync(inputsOut, inputsPug);
 
