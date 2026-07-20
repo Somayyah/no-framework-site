@@ -18,6 +18,7 @@ echo "Generating site config from site.yaml..."
 node build/build-site-config.js "$TMP_REPO"
 echo "Compiling SASS..."
 npx sass "$SRC/sass/main.scss" "$PUBLIC/css/main.css" --no-source-map
+npx sass "$SRC/sass/deadbeef-fonts.scss" "$PUBLIC/css/deadbeef-fonts.css" --no-source-map
 GHRepo="https://www.github.com/somayyah/content.git"
 TMP_REPO="/tmp/content-repo"
 if [ -d "$TMP_REPO" ]; then
