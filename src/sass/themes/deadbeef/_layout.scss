@@ -4,17 +4,16 @@ html:has(#theme-deadbeef:checked) {
   body {
     display: grid;
     grid-template-areas:
-      "header header"
-      "nav    main"
-      "footer footer";
-    grid-template-columns: 12rem 1fr;
+      "header header header"
+      "nav    main   social"
+      "footer footer footer";
+    grid-template-columns: 20% 50% 30%;
     grid-template-rows: auto 1fr auto;
-    width: 60%;
-    min-width: 560px;
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
     height: 100vh;
     overflow: hidden;
-    padding: 0 1.5rem;
+    padding: 0;
     cursor: url('/themes/deadbeef/images/steak_cursor.gif'), auto;
 
     a, button, summary, label, .cassette {
@@ -23,10 +22,7 @@ html:has(#theme-deadbeef:checked) {
   }
 
   .theme-header {
-    display: block;
     grid-area: header;
-    text-align: center;
-    padding: 0.15rem 0;
   }
 
   nav {
@@ -42,22 +38,121 @@ html:has(#theme-deadbeef:checked) {
     min-height: 0;
     font-size: 0.85rem;
 
-    p, li, h1, h2, h3, h4, h5, h6, blockquote, pre, .gpg-key, .social-profile, .meta, .tags, .tag-cloud, .contact-me {
-      background: #fffea1;
-      padding: 0.25em 0.4em;
-      border-radius: 3px;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      padding: 0.15em 0.4em;
-    }
-
     pre {
       padding: 0.6rem 0.8rem;
     }
 
+    pre.saying {
+      font-size: 0.2rem;
+      line-height: 1.05;
+    }
+
+    pre.cowsay {
+      font-size: 0.45rem;
+      line-height: 1.05;
+    }
+
     .gpg-key {
       padding: 0.8rem 1rem;
+    }
+  }
+
+  // ── right social column ──
+  .theme-social {
+    grid-area: social;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 0.75rem;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+
+    &::-webkit-scrollbar { display: none; }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--color-border);
+      border-radius: 4px;
+      padding: 0.35rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.65rem;
+      color: var(--color-text);
+      text-decoration: none;
+      padding: 0.15rem 0.35rem;
+      border-radius: 3px;
+      background: var(--color-bg);
+
+      i { font-size: 0.75rem; }
+
+      &:hover { color: var(--color-accent); }
+    }
+
+    .social-legacy { opacity: 0.5; }
+
+    .embed-youtube a,
+    .embed-mastodon a {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      color: #e63946;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0.25rem 0.5rem;
+      border: 2px solid var(--color-border);
+      border-radius: 4px;
+      img {
+        height: 22px;
+        width: auto;
+        image-rendering: pixelated;
+        margin: 0;
+      }
+    }
+
+    .embed-twitch {
+      border: 2px dashed #9146FF;
+      padding: 0.35rem;
+      background: rgba(255, 255, 255, 0.88);
+
+      .twitch-live-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        color: #9146FF;
+        margin-bottom: 0.25rem;
+
+        img {
+          height: 20px;
+          width: auto;
+          image-rendering: pixelated;
+          margin: 0;
+        }
+      }
+
+      .twitch-player {
+        width: 100%;
+        height: 160px;
+        border: none;
+      }
+    }
+
+    .embed-mastodon {
+      border: 2px dashed var(--color-border);
+      padding: 0.4rem;
+      background: rgba(255, 255, 255, 0.88);
     }
   }
 
@@ -87,89 +182,85 @@ html:has(#theme-deadbeef:checked) {
     padding: 0 0.75rem 6rem;
     height: 100%;
     background-color: #fff;
-    background-image: url('/themes/deadbeef/images/navbar%20frame.png');
-    background-position: bottom center;
-    background-size: contain;
-    background-repeat: no-repeat;
 
-     .nav-links {
+    .nav-links {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 0;
+      align-items: stretch;
+      padding: 0.5rem 0.75rem 1.5rem;
+      gap: 0;
       list-style: none;
-      gap: 0.5rem;
+      position: relative;
 
-      // ── GIF buttons ──
-      a[href="/"],
-      a[aria-label="Posts"],
-      a[aria-label="Tags"],
-      a[aria-label="Projects"],
-      a[aria-label="Portal"],
-      a[aria-label="GitHub"],
-      a[aria-label="Side Ventures"] {
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2.5px;
+        background: var(--color-accent);
+        transform: translateX(-50%);
+        z-index: 0;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 48px;
+        height: 8px;
+        background: var(--color-accent);
+        transform: translateX(-50%);
+        z-index: 0;
+      }
+
+      li {
+        position: relative;
+        z-index: 1;
+      }
+
+      a {
         display: block;
-        width: 100px;
-        height: 30px;
-        font-size: 0;
+        font-family: var(--font-heading);
+        font-size: 0.75rem;
+        text-decoration: none;
+        text-align: center;
+        color: var(--color-accent);
+        background: #fff;
+        border: 1.5px solid var(--color-accent);
         border-radius: 0;
+        padding: 0.3rem 0.5rem;
+        transition: background 0.15s, color 0.15s;
 
         i { display: none; }
-      }
 
-      a[href="/"] {
-        background: url('/themes/deadbeef/images/home.gif') center / contain no-repeat;
-      }
+        &::after {
+          content: attr(aria-label);
+        }
 
-      a[aria-label="Posts"] {
-        background: url('/themes/deadbeef/images/posts.png') center / contain no-repeat;
-      }
+        &:hover {
+          color: #fff;
+          background: var(--color-accent);
+        }
 
-      a[aria-label="Tags"] {
-        background-color: #d9d4e0;
-        background-image: url('/themes/deadbeef/images/tags.gif');
-        background-position: center;
-        background-size: contain;
-        background-repeat: no-repeat;
-      }
+        &.active {
+          background: var(--color-accent);
+          color: #fff;
+          font-weight: bold;
 
-      a[aria-label="Projects"] {
-        background: url('/themes/deadbeef/images/projects.gif') center / contain no-repeat;
-      }
-
-      a[aria-label="Portal"] {
-        background: url('/themes/deadbeef/images/portal.gif') center / contain no-repeat;
-      }
-
-      a[aria-label="GitHub"] {
-        background: url('/themes/deadbeef/images/github.png') center / contain no-repeat;
-      }
-
-      a[aria-label="Side Ventures"] {
-        background: url('/themes/deadbeef/images/side-ventures.gif') center / contain no-repeat;
-      }
-    }
-
-    .theme-picker {
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-
-      summary {
-        display: inline-block;
-        text-align: center;
-        max-width: 100%;
-        box-sizing: border-box;
-      }
-
-      .theme-panel {
-        left: 50%;
-        transform: translateX(-50%);
-        right: auto;
+          &::before {
+            content: '';
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+            background: url('/themes/deadbeef/images/pointing-finger.png') center / contain no-repeat;
+            image-rendering: pixelated;
+            margin-right: 0.25rem;
+            vertical-align: middle;
+          }
+        }
       }
     }
 
@@ -178,10 +269,21 @@ html:has(#theme-deadbeef:checked) {
     }
   }
 
-  // ── homepage: vertical stack, right section on top ──
+  .theme-picker {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+  }
+
+  // ── homepage: content stacks within the 60% main column ──
+  main:has(.grid-home) {
+    overflow-y: auto;
+    padding: 0.5rem 1rem 0;
+  }
+
   .grid-home {
     display: block;
-    height: auto;
 
     .col-resize-btn {
       display: none;
@@ -195,60 +297,17 @@ html:has(#theme-deadbeef:checked) {
       h1 { display: none; }
       h2 { display: none; }
       .avatar { display: none; }
-      .home-cards { display: none; }
-      .saying { display: none; }
-      .cowsay { display: none; }
     }
 
     .home-right {
       overflow: visible;
       padding: 0;
-      max-height: none;
-      margin-bottom: 1.5rem;
+      margin-top: 1rem;
+
+      .contact-me { }
 
       .social-profile { display: none; }
-      .contact-me { }
-      .cowsay { display: none; }
-
-      .social-profile .social-links {
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 0.75rem;
-        list-style: none;
-        padding: 0;
-
-        li { margin: 0; }
-
-        a[aria-label="Twitter"],
-        a[aria-label="YouTube"],
-        a[aria-label="Email"],
-        a[aria-label="Bluesky"],
-        .rss-link a {
-          display: block;
-          width: 72px;
-          height: 32px;
-          font-size: 0;
-          border-radius: 0;
-
-          i { display: none; }
-        }
-
-        a[aria-label="Twitter"] {
-          background: url('/themes/deadbeef/images/twitter.gif') center / contain no-repeat;
-        }
-        a[aria-label="YouTube"] {
-          background: url('/themes/deadbeef/images/youtube.gif') center / contain no-repeat;
-        }
-        a[aria-label="Email"] {
-          background: url('/themes/deadbeef/images/email%20me.gif') center / contain no-repeat;
-        }
-        a[aria-label="Bluesky"] {
-          background: url('/themes/deadbeef/images/bsky.gif') center / contain no-repeat;
-        }
-        .rss-link a {
-          background: url('/themes/deadbeef/images/RSS.gif') center / contain no-repeat;
-        }
-      }
+      .theme-embeds  { display: none; }
     }
   }
 }

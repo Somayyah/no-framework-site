@@ -24,3 +24,39 @@ block content
 			include html/includes/_home-right
 	script.
 		(function(){var l=document.querySelector('.home-left');var r=document.querySelector('.home-right');var g=document.querySelector('.grid-home');var b=document.querySelector('.col-resize-btn');function u(s){var m=s.scrollHeight-s.clientHeight;if(m<=0){g.style.setProperty('--scroll-y','0px');return}var p=s.scrollTop/m;var h=s===l?l.clientHeight:r.clientHeight;var range=h-b.offsetHeight;var y=p*range;g.style.setProperty('--scroll-y',Math.max(0,Math.min(y,range))+'px')}l.addEventListener('scroll',function(){u(l)});r.addEventListener('scroll',function(){u(r)});u(l)})()
+
+block social
+	.theme-social
+		.social-links
+			a.social-btn.social-legacy(href="https://twitter.com/mohd_somayyah" rel="noopener noreferrer" aria-label="Twitter" title="Twitter")
+				i(class="fa-brands fa-x-twitter")
+				span.social-badge legacy
+			a.social-btn(href="https://www.youtube.com/@sumaiiaaa-o5n" rel="noopener noreferrer" aria-label="YouTube" title="YouTube")
+				i(class="fa-brands fa-youtube")
+			a.social-btn(href="https://www.twitch.tv/krist0noveo" rel="noopener noreferrer" aria-label="Twitch" title="Twitch")
+				i(class="fa-brands fa-twitch")
+			a.social-btn(href="mailto:suma11aaa@tutamail.com" rel="noopener noreferrer" aria-label="Email" title="Email")
+				i(class="fa-solid fa-envelope")
+			a.social-btn(href="https://bsky.app/profile/watariuiuiuizifa.bsky.social" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky")
+				i(class="fa-brands fa-bluesky")
+			a.social-btn(href="https://gitlab.com/sumaiiaaa" rel="noopener noreferrer" aria-label="GitLab" title="GitLab")
+				i(class="fa-brands fa-gitlab")
+			a.social-btn.social-placeholder(aria-label="Mastodon" title="Mastodon")
+				i(class="fa-brands fa-mastodon")
+				span.social-badge soon
+		.embed-youtube
+			a(href="https://www.youtube.com/@sumaiiaaa-o5n" rel="noopener noreferrer")
+				i(class="fa-brands fa-youtube")
+				|  YouTube
+		.embed-twitch
+			.twitch-live-indicator
+				img(data-src="/themes/deadbeef/images/twitch_online.gif" alt="")
+				span LIVE
+			iframe.twitch-player(
+				src="https://player.twitch.tv/?channel=krist0noveo&parent=deadbeef.gripe&muted=true"
+				allowfullscreen
+				loading="lazy")
+		.embed-mastodon
+			a
+				i(class="fa-brands fa-mastodon")
+				|  Fediverse soon

@@ -1,6 +1,6 @@
 title: DEADBEEF
 tagline: got a gripe?
-site_url: https://cautious-decision2342325.surge.sh
+site_url: https://deadbeef.gripe
 footer: "© {year} suma11aaa@tutamail.com"
 rss: true
 saying: true
@@ -27,10 +27,10 @@ nav:
     url: /portal/portal.html
     page: portal
     icon: fa-solid fa-key
-  - name: GitHub
-    url: https://github.com/Somayyah
+  - name: GitLab
+    url: https://gitlab.com/sumaiiaaa
     external: true
-    icon: fa-brands fa-github
+    icon: fa-brands fa-gitlab
   - name: Side Ventures
     url: /side-ventures/side-ventures.html
     page: side-ventures
@@ -40,12 +40,23 @@ social:
   - name: Twitter
     url: https://twitter.com/mohd_somayyah
     icon: fa-brands fa-x-twitter
+    legacy: true
   - name: YouTube
     url: https://www.youtube.com/@sumaiiaaa-o5n
     icon: fa-brands fa-youtube
+  - name: Twitch
+    url: https://www.twitch.tv/krist0noveo
+    icon: fa-brands fa-twitch
   - name: Email
     url: mailto:suma11aaa@tutamail.com
     icon: fa-solid fa-envelope
   - name: Bluesky
     url: https://bsky.app/profile/watariuiuiuizifa.bsky.social
     icon: fa-brands fa-bluesky
+  - name: GitLab
+    url: https://gitlab.com/sumaiiaaa
+    icon: fa-brands fa-gitlab
+  - name: Mastodon
+    url: ""
+    icon: fa-brands fa-mastodon
+    placeholder: true

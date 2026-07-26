@@ -40,7 +40,6 @@ html(lang="en" data-theme="light")
     .theme-backdrop
     .theme-header
       .header-inner
-        img.deadangel(data-src="/themes/deadbeef/images/deadangel.gif" alt="")
         h1 DEADBEEF
         img.cassette(data-src="/themes/deadbeef/images/cassette.gif" alt="Play music" title="Click to play/pause")
     a.skip-link(href="#main-content") Skip to content
@@ -49,6 +48,8 @@ html(lang="en" data-theme="light")
 
     main#main-content
       block content
+
+    block social
 
     include html/includes/footer
     script.

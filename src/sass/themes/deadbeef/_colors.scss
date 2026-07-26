@@ -1,29 +1,9 @@
 // Deadbeef — Geocities 90s aesthetic
 
-.theme-bg {
-  display: none;
-}
-
-.theme-texture {
-  display: none;
-}
-
-.theme-backdrop {
-  display: none;
-}
-
-.theme-construction {
-  display: none;
-}
-
-.theme-header {
-  display: none;
-}
-
 html:has(#theme-deadbeef:checked) {
-  --font-body:    'Comic Neue Sans', 'Comic Sans MS', cursive, sans-serif;
-  --font-heading: 'Cheese Milky', 'Comic Neue Sans', cursive, sans-serif;
-  --font-title:   'Cheese Milky', 'Comic Neue Sans', cursive, sans-serif;
+  --font-body:    'Roboto', sans-serif;
+  --font-heading: 'Expletus Sans', sans-serif;
+  --font-title:   'Black Ops One', 'Expletus Sans', sans-serif;
 
   --color-bg:       #ffffff;
   --color-bg-alt:   #ffe4b5;
@@ -48,75 +28,13 @@ html:has(#theme-deadbeef:checked) {
   --tp-divider:             var(--color-border);
   --tp-dark-active:         var(--color-accent);
 
-  .theme-bg {
-    display: grid;
-    position: fixed;
-    inset: 0;
-    z-index: -3;
-    grid-template-columns: repeat(12, 1fr);
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-    }
-
-    div {
-      background: transparent;
-    }
-  }
-
+  .theme-bg,
   .theme-texture {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: -4;
-    background-image: url('/themes/deadbeef/images/background_texture.png');
-    background-repeat: repeat;
-    background-size: auto;
-  }
-
-  body::before {
     display: none;
   }
 
   .theme-backdrop {
-    display: block;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    min-width: 560px;
-    background: #fff;
-    z-index: -1;
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      width: 100vh;
-      height: 12px;
-      background: url('/themes/deadbeef/images/divider1.gif') center / 100% 100% no-repeat;
-      image-rendering: pixelated;
-    }
-
-    &::before {
-      left: -6px;
-      transform-origin: left top;
-      transform: rotate(90deg);
-    }
-
-    &::after {
-      right: -6px;
-      transform-origin: right top;
-      transform: rotate(-90deg);
-    }
-
-    &::before { left: -16px; }
-    &::after  { right: -16px; }
+    display: none;
   }
 
   .theme-construction {
@@ -129,55 +47,42 @@ html:has(#theme-deadbeef:checked) {
     }
   }
 
+  body::before {
+    display: none;
+  }
+
   .theme-header {
-    background: #fff;
+    background-color: #fff;
     border: none;
-    padding: 0.2rem 0;
+    display: flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
     margin-bottom: 0.25rem;
-    text-align: center;
+    position: relative;
 
     .header-inner {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+      display: contents;
     }
 
     h1 {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
       color: #e63946;
-      font-family: 'Raw Notice', 'Electrolize', sans-serif;
-      font-size: 1.2rem;
+      font-family: 'Black Ops One', 'Expletus Sans', sans-serif;
+      font-size: 3.75rem;
       letter-spacing: 0.05em;
       text-shadow: 2px 2px 0 #8b0000;
-      margin: 0.15rem 0;
-
-      &::before,
-      &::after {
-        content: '';
-        display: inline-block;
-        vertical-align: middle;
-        width: 120px;
-        height: 120px;
-        background: url('/themes/deadbeef/images/onlinenowheartred.gif') center / contain no-repeat;
-        image-rendering: pixelated;
-      }
-
-      &::before { margin-right: 0.5rem; }
-      &::after  { margin-left: 0.5rem; }
+      margin: 0;
     }
 
-     .cassette {
+    .cassette {
       height: 56px;
       width: auto;
       image-rendering: pixelated;
       cursor: pointer;
       flex-shrink: 0;
-    }
-
-    .deadangel {
-      height: 64px;
-      width: auto;
-      image-rendering: pixelated;
-      flex-shrink: 0;
+      padding: 0.15rem;
     }
   }
 

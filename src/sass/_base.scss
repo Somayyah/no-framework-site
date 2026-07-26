@@ -20,7 +20,7 @@
   top: 0;
 }
 
-// ---- Theme control inputs (hidden) ----
+// ---- Theme-specific elements hidden by default, shown by active theme ----
 input[name="theme"],
 #dark-mode {
   position: absolute;
@@ -28,6 +28,15 @@ input[name="theme"],
   pointer-events: none;
   width: 0;
   height: 0;
+}
+
+.theme-header,
+.theme-bg,
+.theme-texture,
+.theme-backdrop,
+.theme-construction,
+.theme-social {
+  display: none;
 }
 
 // ---- Fonts ----

@@ -133,6 +133,7 @@ blockquote {
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-border);
   border-radius: 8px;
+  background: var(--color-bg);
   text-decoration: none;
   color: var(--color-text);
   transition: border-color 0.2s, background 0.2s, transform 0.15s;
@@ -323,6 +324,10 @@ html:has(#col-resize:checked) .col-resize-btn .arrow-right { display: inline; }
 
   .fa-rss:hover        { color: #FFA500; }
 
+  .fa-twitch:hover     { color: #9146FF; }
+
+  .fa-gitlab:hover     { color: #FC6D26; }
+
 }
 
 // ---- Tag cloud ----
@@ -363,6 +368,25 @@ html:has(#col-resize:checked) .col-resize-btn .arrow-right { display: inline; }
     transition: color 0.15s;
     text-decoration: none;
   }
+}
+
+// ---- Social badges (legacy / coming-soon) ----
+.social-badge {
+  display: inline-block;
+  font-size: 0.55rem;
+  font-family: var(--font-heading);
+  vertical-align: middle;
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 3px;
+  background: var(--color-bg-alt);
+  color: var(--color-text-alt);
+  border: 1px solid var(--color-border);
+}
+
+.social-legacy a {
+  opacity: 0.5;
+  &:hover { opacity: 0.85; }
 }
 
 // ---- Footer ----
