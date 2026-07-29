@@ -52,10 +52,9 @@ footerPug += T + "details.footer-toggle(open)\n";
 footerPug += T + T + "summary\n";
 footerPug += T + T + T + "span.arr-up ^\n";
 footerPug += T + T + T + "span.arr-down ⌄\n";
-footerPug += T + T + ".footer-content\n";
 if (config.footer) {
   const footerText = config.footer.replace(/\{year\}/g, new Date().getFullYear());
-  footerPug += T + T + T + `p ${footerText}\n`;
+  footerPug += T + T + `p ${footerText}\n`;
 }
 
 fs.writeFileSync(footerOut, footerPug);
@@ -76,11 +75,10 @@ if (gpgPath && fs.existsSync(gpgPath)) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
   homeRightPug += `section.gpg-key\n`;
-  homeRightPug += `  .gpg-header\n`;
+  homeRightPug += `  header.gpg-header\n`;
   homeRightPug += `    h2 GPG Public Key\n`;
   homeRightPug += `    button.copy-btn Copy\n`;
-  homeRightPug += `  .gpg-body\n`;
-  homeRightPug += `    pre#gpg-key-text\n`;
+  homeRightPug += `  pre#gpg-key-text\n`;
   const lines = escaped.split("\n");
   for (const l of lines) {
     homeRightPug += `      | ${l}\n`;
@@ -177,7 +175,7 @@ if (fs.existsSync(postsDir)) {
 
   if (recent.length > 0) {
     postsPug += `h2 Recent Posts\n`;
-    postsPug += `.home-cards\n`;
+    postsPug += `nav.home-cards(aria-label="Recent posts")\n`;
     for (const p of recent) {
       postsPug += `  a.card(href="${p.url}")\n`;
       postsPug += `    span.card-title ${p.title}\n`;
@@ -252,7 +250,8 @@ if (config.cowsay) {
     "      `--{__________)        \\/",
   ];
   cowsayPug += `pre.cowsay\n`;
-  for (const l of lines) {
+  for (let l of lines) {
+    l = l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     cowsayPug += `  | ${l}\n`;
   }
 }

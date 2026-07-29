@@ -38,7 +38,7 @@ if (hasDark) {
 
 scriptJs += `  })()`;
 
-inputsPug += scriptJs;
+inputsPug += "\n" + scriptJs;
 
 fs.writeFileSync(inputsOut, inputsPug);
 

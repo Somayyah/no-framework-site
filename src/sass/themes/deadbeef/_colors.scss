@@ -1,4 +1,4 @@
-// Deadbeef — Geocities 90s aesthetic
+// Deadbeef — colors and fonts
 
 html:has(#theme-deadbeef:checked) {
   --font-body:    'Roboto', sans-serif;
@@ -28,98 +28,22 @@ html:has(#theme-deadbeef:checked) {
   --tp-divider:             var(--color-border);
   --tp-dark-active:         var(--color-accent);
 
-  .theme-bg,
-  .theme-texture {
-    display: none;
-  }
-
-  .theme-backdrop {
-    display: none;
-  }
-
-  .theme-construction {
-    display: block;
-    text-align: center;
-    margin-bottom: 1rem;
-
-    img {
-      image-rendering: pixelated;
-    }
-  }
-
-  body::before {
-    display: none;
-  }
+  body::before { display: none; }
 
   .theme-header {
     background-color: #fff;
-    border: none;
     display: flex;
     align-items: center;
-    padding: 0.2rem 0.5rem;
-    margin-bottom: 0.25rem;
-    position: relative;
-
-    .header-inner {
-      display: contents;
-    }
-
+    justify-content: flex-start;
+    padding-left: 2rem;
+    height: 100%;
     h1 {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
       color: #e63946;
       font-family: 'Black Ops One', 'Expletus Sans', sans-serif;
-      font-size: 3.75rem;
+      font-size: 4.5rem;
       letter-spacing: 0.05em;
       text-shadow: 2px 2px 0 #8b0000;
       margin: 0;
     }
-
-    .cassette {
-      height: 56px;
-      width: auto;
-      image-rendering: pixelated;
-      cursor: pointer;
-      flex-shrink: 0;
-      padding: 0.15rem;
-    }
-  }
-
-  main {
-    background: transparent;
-    border-left: none;
-  }
-
-  nav {
-    border-right: none;
-  }
-
-  footer {
-    background: #fff;
-    border-top: none;
-    position: relative;
-    padding: 0.6rem 3.5rem;
-    min-height: 36px;
-    color: #e63946;
-
-    .footer-content {
-      color: #e63946;
-    }
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 48px;
-      height: 28px;
-      background: url('/themes/deadbeef/images/footer_stamp.png') center/contain no-repeat;
-      image-rendering: pixelated;
-    }
-
-    &::before { left: 4px; }
-    &::after  { right: 4px; }
   }
 }

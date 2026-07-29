@@ -5,22 +5,7 @@
   box-sizing: border-box;
 }
 
-// ---- Skip link ----
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: 0;
-  z-index: 9999;
-  padding: 0.5em 1em;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-weight: bold;
-}
-.skip-link:focus {
-  top: 0;
-}
-
-// ---- Theme-specific elements hidden by default, shown by active theme ----
+// ---- Theme control inputs (hidden) ----
 input[name="theme"],
 #dark-mode {
   position: absolute;
@@ -30,12 +15,14 @@ input[name="theme"],
   height: 0;
 }
 
-.theme-header,
-.theme-bg,
-.theme-texture,
-.theme-backdrop,
-.theme-construction,
-.theme-social {
+.music-player,
+.youtube,
+.social-posts,
+.ph-10,
+.ph-11,
+.ph-12,
+.ph-13,
+.journal {
   display: none;
 }
 
@@ -120,13 +107,6 @@ main {
   width: 100%;
   margin: 0 auto;
   padding: 2rem 1rem 4rem;
-}
-
-main:has(.grid-home) {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
 }
 
 // ---- Typography ----

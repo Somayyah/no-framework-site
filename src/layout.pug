@@ -28,21 +28,17 @@ html(lang="en" data-theme="light")
     link(rel="icon" type="image/svg+xml" href="/favicon.svg")
     link(rel="preload" href="/fonts/Electrolize-Regular.woff2" as="font" type="font/woff2" crossorigin)
     link(rel="preload" href="/fonts/Imprima-Regular.woff2" as="font" type="font/woff2" crossorigin)
-    link(rel="stylesheet" href="/css/main.css")
     link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
     if hasRss
       link(rel="alternate" type="application/rss+xml" title=siteTitle href="/rss.xml")
     block head_extra
 
   body
-    .theme-texture
-    .theme-bg
-    .theme-backdrop
-    .theme-header
-      .header-inner
-        h1 DEADBEEF
-        img.cassette(data-src="/themes/deadbeef/images/cassette.gif" alt="Play music" title="Click to play/pause")
+    header.theme-header
+      h1 0xDEADBEEF
+
     a.skip-link(href="#main-content") Skip to content
+
     include html/includes/nav
     block header
 
@@ -52,78 +48,60 @@ html(lang="en" data-theme="light")
     block social
 
     include html/includes/footer
+
+    section.music-player
+      img.cassette(data-src="/themes/deadbeef/images/cassette.gif" alt="Play music" title="Click to play/pause")
+    section.youtube
+      p YouTube
+    section.social-posts
+      p Social Posts
+    aside.ph-10
+      p PH-10
+    aside.ph-11
+      p PH-11
+    aside.ph-12
+      p PH-12
+    aside.ph-13
+      p PH-13
+    section.journal
+      p Journal
+
     script.
       (function(){
         var isDeadbeef = document.getElementById('theme-deadbeef');
         var active = isDeadbeef && isDeadbeef.checked;
 
-        // ── load deadbeef fonts CSS ──
-        if (active) {
-          var link = document.createElement('link');
-          link.rel = 'stylesheet';
-          link.href = '/css/deadbeef-fonts.css';
-          document.head.appendChild(link);
-        }
-
-        // ── lazy-load theme images ──
         if (active) {
           var imgs = document.querySelectorAll('img[data-src]');
           imgs.forEach(function(img){ img.src = img.getAttribute('data-src'); });
         }
 
-        // ── background grid ──
         if (active) {
-          var bg = document.querySelector('.theme-bg');
-          if (bg) {
-            var COLS = 12;
-            var cellW = window.innerWidth / COLS;
-            var rows = Math.max(6, Math.ceil(window.innerHeight / cellW));
-            var sources = [
-              '/themes/deadbeef/images/background.jpg',
-              '/themes/deadbeef/images/background3.gif'
-            ];
-            var grid = [];
-            for (var r = 0; r < rows; r++) {
-              grid[r] = [];
-              for (var c = 0; c < COLS; c++) grid[r][c] = null;
-              var count = Math.random() < 0.4 ? 1 : (Math.random() < 0.5 ? 2 : 3);
-              var candidates = [];
-              for (var c = 0; c < COLS; c++) {
-                if (r > 0 && grid[r-1][c] !== null) continue;
-                candidates.push(c);
-              }
-              var cols = [];
-              while (cols.length < count && candidates.length > 0) {
-                var idx = Math.floor(Math.random() * candidates.length);
-                var col = candidates[idx];
-                var ok = true;
-                for (var k = 0; k < cols.length; k++) {
-                  if (Math.abs(cols[k] - col) <= 1) { ok = false; break; }
-                }
-                if (ok) { cols.push(col); candidates.splice(idx, 1); }
-                else { candidates.splice(idx, 1); }
-              }
-              for (var k = 0; k < cols.length; k++) {
-                grid[r][cols[k]] = sources[Math.floor(Math.random() * sources.length)];
-              }
-            }
-            bg.style.gridTemplateRows = 'repeat(' + rows + ', 1fr)';
-            for (var r = 0; r < rows; r++) {
-              for (var c = 0; c < COLS; c++) {
-                if (grid[r][c] !== null) {
-                  var img = document.createElement('img');
-                  img.src = grid[r][c];
-                  img.style.transform = 'rotate(' + (Math.random() * 7 - 3.5).toFixed(2) + 'deg)';
-                  bg.appendChild(img);
-                } else {
-                  bg.appendChild(document.createElement('div'));
-                }
-              }
-            }
+          var cassette = document.querySelector('.cassette');
+          if (cassette) {
+            var playing = false;
+            var player;
+            var tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            var firstScript = document.getElementsByTagName('script')[0];
+            firstScript.parentNode.insertBefore(tag, firstScript);
+            window.onYouTubeIframeAPIReady = function(){
+              player = new YT.Player('yt-player', {
+                height: '0',
+                width: '0',
+                videoId: 'o3_InDEtpLA',
+                events: { onReady: function(){ } }
+              });
+            };
+            cassette.addEventListener('click', function(){
+              if (!player) return;
+              if (playing) { player.pauseVideo(); cassette.style.opacity = '1'; }
+              else { player.playVideo(); cassette.style.opacity = '0.7'; }
+              playing = !playing;
+            });
           }
         }
 
-        // ── keyword effects ──
         if (active) {
           var keywords = ['programming','reverse','engineering','computer','networking','build','break','systems','info-dumping','experiments','tech','welcome','hello','debug','hack','code','binary','hex'];
           var effects = [
@@ -152,33 +130,6 @@ html(lang="en" data-theme="light")
               }
             });
           });
-        }
-
-        // ── cassette music player ──
-        if (active) {
-          var cassette = document.querySelector('.cassette');
-          if (cassette) {
-            var playing = false;
-            var player;
-            var tag = document.createElement('script');
-            tag.src = 'https://www.youtube.com/iframe_api';
-            var firstScript = document.getElementsByTagName('script')[0];
-            firstScript.parentNode.insertBefore(tag, firstScript);
-            window.onYouTubeIframeAPIReady = function(){
-              player = new YT.Player('yt-player', {
-                height: '0',
-                width: '0',
-                videoId: 'o3_InDEtpLA',
-                events: { onReady: function(){ } }
-              });
-            };
-            cassette.addEventListener('click', function(){
-              if (!player) return;
-              if (playing) { player.pauseVideo(); cassette.style.opacity = '1'; }
-              else { player.playVideo(); cassette.style.opacity = '0.7'; }
-              playing = !playing;
-            });
-          }
         }
       })();
     #yt-player
