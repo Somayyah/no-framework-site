@@ -8,7 +8,7 @@ block vars
   - var pageUrl = ""
   - var canonical = ""
 
-html(lang="en" data-theme="light")
+html(lang="en")
   head
     title= title || siteTitle || "DEADBEEF"
     meta(charset="UTF-8")
@@ -26,21 +26,15 @@ html(lang="en" data-theme="light")
     meta(property="og:type" content="website")
     meta(name="twitter:card" content="summary")
     link(rel="icon" type="image/svg+xml" href="/favicon.svg")
-    link(rel="preload" href="/fonts/Electrolize-Regular.woff2" as="font" type="font/woff2" crossorigin)
-    link(rel="preload" href="/fonts/Imprima-Regular.woff2" as="font" type="font/woff2" crossorigin)
+    link(rel="stylesheet" href="/css/main.css")
     link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
     if hasRss
       link(rel="alternate" type="application/rss+xml" title=siteTitle href="/rss.xml")
     block head_extra
 
   body
-    header.theme-header
-      h1 0xDEADBEEF
-
-    a.skip-link(href="#main-content") Skip to content
-
+    include html/includes/header
     include html/includes/nav
-    block header
 
     main#main-content
       block content
@@ -48,88 +42,3 @@ html(lang="en" data-theme="light")
     block social
 
     include html/includes/footer
-
-    section.music-player
-      img.cassette(data-src="/themes/deadbeef/images/cassette.gif" alt="Play music" title="Click to play/pause")
-    section.youtube
-      p YouTube
-    section.social-posts
-      p Social Posts
-    aside.ph-10
-      p PH-10
-    aside.ph-11
-      p PH-11
-    aside.ph-12
-      p PH-12
-    aside.ph-13
-      p PH-13
-    section.journal
-      p Journal
-
-    script.
-      (function(){
-        var isDeadbeef = document.getElementById('theme-deadbeef');
-        var active = isDeadbeef && isDeadbeef.checked;
-
-        if (active) {
-          var imgs = document.querySelectorAll('img[data-src]');
-          imgs.forEach(function(img){ img.src = img.getAttribute('data-src'); });
-        }
-
-        if (active) {
-          var cassette = document.querySelector('.cassette');
-          if (cassette) {
-            var playing = false;
-            var player;
-            var tag = document.createElement('script');
-            tag.src = 'https://www.youtube.com/iframe_api';
-            var firstScript = document.getElementsByTagName('script')[0];
-            firstScript.parentNode.insertBefore(tag, firstScript);
-            window.onYouTubeIframeAPIReady = function(){
-              player = new YT.Player('yt-player', {
-                height: '0',
-                width: '0',
-                videoId: 'o3_InDEtpLA',
-                events: { onReady: function(){ } }
-              });
-            };
-            cassette.addEventListener('click', function(){
-              if (!player) return;
-              if (playing) { player.pauseVideo(); cassette.style.opacity = '1'; }
-              else { player.playVideo(); cassette.style.opacity = '0.7'; }
-              playing = !playing;
-            });
-          }
-        }
-
-        if (active) {
-          var keywords = ['programming','reverse','engineering','computer','networking','build','break','systems','info-dumping','experiments','tech','welcome','hello','debug','hack','code','binary','hex'];
-          var effects = [
-            function(e){e.style.color='#e63946';e.style.fontWeight='bold'},
-            function(e){e.style.color='#ff6b35';e.style.fontSize='120%'},
-            function(e){e.style.color='#0077b6';e.style.textDecoration='underline'},
-            function(e){e.style.color='#9b5de5';e.style.fontStyle='italic'},
-            function(e){e.style.color='#00b4d8';e.style.display='inline-block';e.style.transform='rotate(-3deg)'},
-            function(e){e.style.color='#f77f00';e.style.textDecoration='underline wavy #f77f00'},
-            function(e){e.style.color='#d90429';e.style.fontWeight='900'},
-            function(e){e.style.color='#2a9d8f';e.style.letterSpacing='0.1em'}
-          ];
-          var ps = document.querySelectorAll('.home-left p');
-          ps.forEach(function(p){
-            var parts = p.textContent.split(/(\s+)/);
-            p.innerHTML = '';
-            parts.forEach(function(part){
-              var lower = part.toLowerCase().replace(/[^a-z-]/g,'');
-              if (keywords.indexOf(lower) !== -1 && Math.random() < 0.6) {
-                var span = document.createElement('span');
-                span.textContent = part;
-                effects[Math.floor(Math.random() * effects.length)](span);
-                p.appendChild(span);
-              } else {
-                p.appendChild(document.createTextNode(part));
-              }
-            });
-          });
-        }
-      })();
-    #yt-player

@@ -1,5 +1,3 @@
-include _theme-inputs
-
 nav(role="navigation" aria-label="Main")
   if siteLogo
     a.site-logo(href="/"): img(src=siteLogo alt=siteTitle width="32" height="32")
@@ -8,4 +6,3 @@ nav(role="navigation" aria-label="Main")
   ul.nav-links
     li: a(href="/" class=(page === "home" ? "active" : "")) Home
     include _nav-links
-  include _theme-dropdown
