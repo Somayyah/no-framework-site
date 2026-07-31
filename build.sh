@@ -39,6 +39,7 @@ for i in side-ventures portal posts projects; do
 		bun build/MD2HTML.js "${file}" "${DEST}"
 	done
 done
+
 # Main pages: only compile if they don't exist (protect visual edits)
 if $FORCE || [ ! -f "$PUBLIC/index.html" ]; then
 	bun x pug-cli "$SRC/index.pug" --pretty --out "$PUBLIC"
@@ -60,11 +61,6 @@ bun build/build-rss.js "$TMP_REPO"
 echo "Copying assets..."
 rsync -a "$TMP_REPO/assets/" "$PUBLIC/"
 rsync -a "src/assets/" "$PUBLIC/"
-
-rm -f "$PUBLIC/fonts/Realistic Nature.otf"
-rm -f "$PUBLIC/fonts/famous_college/Famous College Italic.ttf"
-rm -f "$PUBLIC/fonts/famous_college/Famous College Italic.otf"
-rm -f "$PUBLIC/fonts/famous_college/Famous College.ttf"
 
 echo "Copying robots.txt..."
 cp robots.txt "$PUBLIC/"
