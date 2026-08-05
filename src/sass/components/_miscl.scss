@@ -1,0 +1,15 @@
+@use '../colors';
+
+.miscl {
+    background-color: colors.$emerald;
+    color: colors.$ink-black;
+
+    & > * {
+        margin: 1rem;
+    }
+    .sites{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}

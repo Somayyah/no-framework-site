@@ -5,20 +5,4 @@ body {
     color: colors.$bubblegum-pink;
     background-color: colors.$white;
 
-    &>* {}
-
-    .music,
-    .empty,
-    .youtube,
-    .social {
-        margin-left: 5rem;
-    }
-
-    .header,
-    .empty2,
-    .footer {
-        margin-right: 5rem;
-    }
-
-
 }

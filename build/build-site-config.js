@@ -12,6 +12,7 @@ const navLinksOut = "src/html/includes/_nav-links.pug";
 const homePostsOut = "src/html/includes/_home-posts.pug";
 const homeSayingOut = "src/html/includes/_home-saying.pug";
 const homeCowsayOut = "src/html/includes/_home-cowsay.pug";
+const misclOut = "src/html/includes/miscl.pug";
 
 const matter = require("gray-matter");
 
@@ -258,4 +259,22 @@ if (config.cowsay) {
 }
 fs.writeFileSync(homeCowsayOut, cowsayPug);
 
+//
+// miscl.pug — my favorite buttons and sites
+//
+let misclPug = "";
+
+if (config.buttons) {
+  misclPug += `section.miscl\n`;
+  misclPug += `  section.favorite-sites\n`;
+  misclPug += `    h2 My favorite websites\n`;
+  misclPug += `    ul.sites\n`;
+  for (const site of config.buttons) {
+    const embedd = site.embedd || "";
+    misclPug += `      li.site\n`;
+    misclPug += `        | ${embedd}\n`;
+  }
+}
+
+fs.writeFileSync(misclOut, misclPug);
 console.log("Site config generated");
