@@ -1,0 +1,6 @@
+@use '../colors';
+
+footer {
+    background-color: colors.$ocean-blue;
+    color: colors.$ink-black;
+}

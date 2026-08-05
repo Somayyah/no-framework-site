@@ -1,8 +1,4 @@
-nav(role="navigation" aria-label="Main")
-  if siteLogo
-    a.site-logo(href="/"): img(src=siteLogo alt=siteTitle width="32" height="32")
-  else
-    a.site-logo.site-logo-placeholder(href="/" aria-label=siteTitle)
+nav.nav(role="navigation" aria-label="Main" title="Navigation")
+  h3 Map
   ul.nav-links
-    li: a(href="/" class=(page === "home" ? "active" : "")) Home
     include _nav-links

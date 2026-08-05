@@ -7,6 +7,7 @@ const contentDir = process.argv[2] || "/tmp/content-repo";
 const varsOut = "src/html/includes/_site-vars.pug";
 const footerOut = "src/html/includes/footer.pug";
 const homeRightOut = "src/html/includes/_home-right.pug";
+const homeSocialOut = "src/html/includes/_home-social.pug";
 const navLinksOut = "src/html/includes/_nav-links.pug";
 const homePostsOut = "src/html/includes/_home-posts.pug";
 const homeSayingOut = "src/html/includes/_home-saying.pug";
@@ -47,11 +48,7 @@ fs.writeFileSync(varsOut, varsPug.trimEnd());
 //
 const T = "\t";
 
-let footerPug = "footer\n";
-footerPug += T + "details.footer-toggle(open)\n";
-footerPug += T + T + "summary\n";
-footerPug += T + T + T + "span.arr-up ^\n";
-footerPug += T + T + T + "span.arr-down ⌄\n";
+let footerPug = "footer.footer\n";
 if (config.footer) {
   const footerText = config.footer.replace(/\{year\}/g, new Date().getFullYear());
   footerPug += T + T + `p ${footerText}\n`;
@@ -90,32 +87,36 @@ if (gpgPath && fs.existsSync(gpgPath)) {
   }
 }
 
+let homeSocialPug = "";
 if (config.social && config.social.length > 0) {
-  homeRightPug += `section.social-profile\n`;
-  homeRightPug += `  ul.social-links\n`;
+  homeSocialPug += `section.social\n`
+  homeSocialPug += `  ul.social-links\n`;
   for (const s of config.social) {
     const safeUrl = s.url.replace(/"/g, "&quot;");
     const safeName = (s.name || "").replace(/"/g, "&quot;");
-    homeRightPug += `    li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}" title="${safeName}")\n`;
-    homeRightPug += `      i(class="${s.icon}")\n`;
+    homeSocialPug += `    li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}" title="${safeName}")\n`;
+    homeSocialPug += `      i(class="${s.icon}")\n`;
   }
+  
   if (config.rss) {
-    homeRightPug += `    li.rss-link: a(href="/rss.xml" aria-label="RSS Feed" title="RSS Feed")\n`;
-    homeRightPug += `      i(class="fa-solid fa-rss")\n`;
+    homeSocialPug += `    li.rss-link: a(href="/rss.xml" aria-label="RSS Feed" title="RSS Feed")\n`;
+    homeSocialPug += `      i(class="fa-solid fa-rss")\n`;
   }
 }
+
+fs.writeFileSync(homeSocialOut, homeSocialPug);
 
 if (config.cowsay) {
   const emailAddr = (config.social || []).find(s => s.name === 'Email')?.url?.replace('mailto:', '') || '';
   const emailHtml = emailAddr
     ? `  a.contact-link(href="mailto:${emailAddr}") ${emailAddr}\n`
     : '';
-  homeRightPug += `section.contact-me\n`;
-  homeRightPug += `  h2 Get in Touch\n`;
-  homeRightPug += `  p Have something to say? Send an email —\n`;
-  homeRightPug += emailHtml;
-  homeRightPug += `  p.contact-note You can encrypt your message using the GPG key above.\n`;
-  homeRightPug += `include _home-cowsay\n`;
+  homeRightPug += `  section.contact-me\n`;
+  homeRightPug += `    h2 Get in Touch\n`;
+  homeRightPug += `    p Have something to say? Send an email, \n`;
+  homeRightPug += "    " + emailHtml + '\n';
+  homeRightPug += `    p.contact-note You can encrypt your message using the GPG key above.\n`;
+  homeRightPug += `// include _home-cowsay\n`;
 }
 
 fs.writeFileSync(homeRightOut, homeRightPug);
@@ -178,7 +179,7 @@ if (fs.existsSync(postsDir)) {
     postsPug += `nav.home-cards(aria-label="Recent posts")\n`;
     for (const p of recent) {
       postsPug += `  a.card(href="${p.url}")\n`;
-      postsPug += `    span.card-title ${p.title}\n`;
+      postsPug += `  span.card-title ${p.title} .... \n`;
       if (p.date) postsPug += `    span.card-date ${p.date}\n`;
     }
   }

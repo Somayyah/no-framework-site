@@ -1,0 +1,76 @@
+@use '../colors';
+
+main {
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    overflow: scroll;
+    background-color: colors.$white;
+    color: colors.$dark-teal;
+
+    pre.saying {
+        font-size: 0.2rem;
+        line-height: 1.1;
+        overflow-x: auto;
+        white-space: pre;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    &>* {
+        margin: 1rem;
+    }
+
+    section.gpg-key {
+
+        border: 1px solid colors.$dark-teal;
+        padding: 0.5rem;
+        background: colors.$golden-pollen;
+
+        header {
+            display: flex;
+            justify-content: space-between;
+
+            button {
+                background-color: colors.$dark-teal;
+                color: colors.$white;
+                border-style: none;
+            }
+        }
+
+        pre {
+            font-size: 0.8rem;
+            line-height: 1.1;
+            white-space: pre;
+            overflow: clip;
+            margin-top: 1rem;
+            background: colors.$golden-pollen;
+            border: 1px solid colors.$dark-teal;
+            padding: 0.5rem;
+        }
+
+    }
+
+    section.contact-me {
+        &>* {
+            margin-top: 1rem;
+        }
+    }
+
+    nav.home-cards {
+        &>* {
+            margin-top: 1rem;
+        }
+
+        a {
+            display: block;
+            .card-date{
+                font-size: 0.7rem;
+                font-weight: 100;
+                margin-left: 1rem;
+            }
+        }
+    }
+}

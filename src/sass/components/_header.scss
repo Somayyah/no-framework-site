@@ -1,0 +1,24 @@
+@use '../colors';
+
+.header {
+    display: flex;
+    align-items: center;
+    color: colors.$dark-teal;
+
+    a {
+        margin-left: 1rem;
+        font-size: 3rem;
+        font-style: none;
+        text-decoration-style: none;
+        color: colors.$dark-teal;
+    }
+
+    p {
+        color: colors.$ink-black;
+        font-size: 1.2rem;
+        margin-left: 1rem;
+    }
+
+    background-color: colors.$bubblegum-pink;
+
+}

@@ -1,7 +1,7 @@
-title: DEADBEEF
-tagline: ""
+title: SUMAIIAAA
+tagline: "I don't use arch BTW"
 site_url: https://deadbeef.gripe
-footer: "© {year} suma11aaa@tutamail.com"
+footer: "© {year} suma11aaa"
 rss: true
 saying: true
 cowsay: true
@@ -11,6 +11,10 @@ gpg_key: assets/gpg-public-key.asc
 gpg_fingerprint: ""
 
 nav:
+  - name: Home
+    url: /
+    page: home
+    icon: fa-solid fa-house
   - name: Posts
     url: /posts/posts.html
     page: posts
@@ -27,35 +31,20 @@ nav:
     url: /portal/portal.html
     page: portal
     icon: fa-solid fa-key
-  - name: GitLab
+  - name: Git
     url: https://gitlab.com/sumaiiaaa
     external: true
-    icon: fa-brands fa-gitlab
+    icon: fa-brands fa-git-alt
   - name: Side Ventures
     url: /side-ventures/side-ventures.html
     page: side-ventures
     icon: fa-solid fa-seedling
 
 social:
-  - name: Twitter
-    url: https://twitter.com/mohd_somayyah
-    icon: fa-brands fa-x-twitter
-    legacy: true
-  - name: YouTube
-    url: https://www.youtube.com/@sumaiiaaa-o5n
-    icon: fa-brands fa-youtube
-  - name: Twitch
-    url: https://www.twitch.tv/krist0noveo
-    icon: fa-brands fa-twitch
-  - name: Email
-    url: mailto:suma11aaa@tutamail.com
-    icon: fa-solid fa-envelope
-  - name: Bluesky
-    url: https://bsky.app/profile/watariuiuiuizifa.bsky.social
-    icon: fa-brands fa-bluesky
-  - name: GitLab
-    url: https://gitlab.com/sumaiiaaa
-    icon: fa-brands fa-gitlab
+  - name: linktree
+    url: "https://linktr.ee/sumaiiaa"
+    icon: fa-solid fa-tree
+    placeholder: true
   - name: Mastodon
     url: ""
     icon: fa-brands fa-mastodon

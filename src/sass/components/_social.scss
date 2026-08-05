@@ -1,0 +1,11 @@
+ @use '../colors';
+ 
+ .social {
+     ul.social-links {
+         li {
+             display: inline;
+         }
+     }
+        color: colors.$ink-black;
+    background-color: colors.$bubblegum-pink;
+ }
