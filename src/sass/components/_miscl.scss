@@ -28,7 +28,10 @@
         overflow-y: auto;
         flex: 1;
         overflow: hidden;
+
         * { font-size: inherit !important; }
+
+        h3 { visibility: hidden; height: 0; }
 
         a { color: colors.$ocean-blue; }
 
@@ -42,5 +45,9 @@
             border-bottom: 1px solid #222;
             padding: 0.5rem 0;
         }
+    }
+
+    #HCB_comment_box .btn {
+        padding: 5px !important;
     }
 }
