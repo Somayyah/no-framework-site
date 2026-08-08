@@ -4,6 +4,7 @@
     position: relative;
     background: black;
     border: 1px solid colors.$golden-pollen;
+    padding: 0.5rem;
 
     &::before {
         content: "Journal";
@@ -14,5 +15,23 @@
         padding: 0 0.4em;
         color: colors.$golden-pollen;
         font-size: 0.7rem;
+    }
+
+    #journal-status {
+        margin-top: 0.5rem;
+
+        p {
+            color: colors.$golden-pollen;
+            font-size: 0.8rem;
+            padding-bottom: 0.5rem;
+
+            &::after {
+                content: "────୨ৎ────";
+                color: colors.$golden-pollen;
+                font-size: 0.8rem;
+                display: block;
+                margin-top: 0.5rem;
+            }
+        }
     }
 }

@@ -27,7 +27,9 @@ html(lang="en")
     meta(name="twitter:card" content="summary")
     link(rel="icon" type="image/svg+xml" href="/favicon.svg")
     link(rel="stylesheet" href="/css/styles.css")
+    link(rel="stylesheet" href="/css/user-content.min.css")
     link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
+    script(type="text/javascript" src="scripts/player.js" defer)
     if hasRss
       link(rel="alternate" type="application/rss+xml" title=siteTitle href="/rss.xml")
     block head_extra
@@ -35,8 +37,11 @@ html(lang="en")
   body.bg
     include html/includes/header
     include html/includes/nav
-
-    section.music 
+    
+    section.music
+      button.player-btn 𝄞⨾💿✮˚.⋆
+      audio#track
+        source(src="audio/lofi.mp3" type="audio/mpeg")
 
     include html/includes/miscl
       
@@ -46,6 +51,21 @@ html(lang="en")
     section.youtube 
 
     include html/includes/_home-social
-    section.journal 
+    section.journal
+      p#journal-status Loading...
+      script.
+          fetch('/status.txt')
+            .then(r => r.text())
+            .then(t => {
+              const container = document.getElementById('journal-status');
+              container.innerHTML = '';
+              t.trim().split('\n').forEach(line => {
+                if (line.trim()) {
+                  const p = document.createElement('p');
+                  p.textContent = line.trim();
+                  container.appendChild(p);
+                }
+              });
+            });
     
     include html/includes/_chinese

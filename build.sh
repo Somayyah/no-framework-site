@@ -15,7 +15,7 @@ if [ -d "$PUBLIC" ]; then
 	rm -rf $PUBLIC
 fi
 echo "Starting build..."
-for toplevel in portal posts projects side-ventures tags; do
+for toplevel in portal posts projects side-ventures tags scripts; do
 	mkdir -p $PUBLIC/$toplevel/
 done
 
@@ -60,7 +60,8 @@ bun build/build.js "$TMP_REPO"
 bun build/build-chinese.js "$TMP_REPO"
 echo "Generating RSS feed..."
 bun build/build-rss.js "$TMP_REPO"
-
+cp "src/status.txt" "$PUBLIC/"
+cp -r "src/scripts/" "$PUBLIC/"
 echo "Copying assets..."
 rsync -a "$TMP_REPO/assets/" "$PUBLIC/"
 rsync -a "src/assets/" "$PUBLIC/"
