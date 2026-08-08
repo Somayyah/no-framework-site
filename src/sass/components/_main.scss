@@ -79,9 +79,7 @@ main {
 
     .post-body {
 
-
-        pre,
-        code {
+        pre, code {
             font-family: Menlo, Monaco, "Courier New", monospace;
         }
 
@@ -89,21 +87,86 @@ main {
             padding: .5rem;
             line-height: 1.25;
             overflow-x: scroll;
+            background-color: rgba(26, 26, 46, 0.8);
+        }
+
+        code {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 0.15em 0.4em;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        blockquote {
+            border-left: 3px solid colors.$golden-pollen;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: #aaa;
+        }
+
+        a {
+            color: colors.$ocean-blue;
+            text-decoration: underline;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 1.2rem 0 0.5rem;
+            font-weight: bold;
+            color: colors.$golden-pollen;
+        }
+
+        h1 { font-size: 1.6rem; }
+        h2 { font-size: 1.3rem; }
+        h3 { font-size: 1.1rem; }
+        h4 { font-size: 1rem; }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        ul, ol {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        li { margin: 0.3rem 0; }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 0.5rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(26, 26, 46, 0.8);
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 4px;
         }
 
         @media print {
-
-            *,
-            *:before,
-            *:after {
+            *, *:before, *:after {
                 background: transparent !important;
                 color: #000 !important;
                 box-shadow: none !important;
                 text-shadow: none !important;
             }
 
-            a,
-            a:visited {
+            a, a:visited {
                 text-decoration: underline;
             }
 
@@ -120,8 +183,7 @@ main {
                 content: "";
             }
 
-            pre,
-            blockquote {
+            pre, blockquote {
                 border: 1px solid #999;
                 page-break-inside: avoid;
             }
@@ -130,8 +192,7 @@ main {
                 display: table-header-group;
             }
 
-            tr,
-            img {
+            tr, img {
                 page-break-inside: avoid;
             }
 
@@ -139,147 +200,14 @@ main {
                 max-width: 100% !important;
             }
 
-            p,
-            h2,
-            h3 {
+            p, h2, h3 {
                 orphans: 3;
                 widows: 3;
             }
 
-            h2,
-            h3 {
+            h2, h3 {
                 page-break-after: avoid;
             }
-        }
-
-        a,
-        a:visited {
-            color: #01ff70;
-        }
-
-        a:hover,
-        a:focus,
-        a:active {
-            color: #2ecc40;
-        }
-
-        .retro-no-decoration {
-            text-decoration: none;
-        }
-
-        html {
-            font-size: 12px;
-        }
-
-        @media screen and (min-width: 32rem) and (max-width: 48rem) {
-            html {
-                font-size: 15px;
-            }
-        }
-
-        @media screen and (min-width: 48rem) {
-            html {
-                font-size: 16px;
-            }
-        }
-
-        body {
-            line-height: 1.85;
-        }
-
-        p,
-        .retro-p {
-            font-size: 1rem;
-            margin-bottom: 1.3rem;
-        }
-
-        h1,
-        .retro-h1,
-        h2,
-        .retro-h2,
-        h3,
-        .retro-h3,
-        h4,
-        .retro-h4 {
-            margin: 1.414rem 0 .5rem;
-            font-weight: inherit;
-            line-height: 1.42;
-        }
-
-        h1,
-        .retro-h1 {
-            margin-top: 0;
-            font-size: 3.998rem;
-        }
-
-        h2,
-        .retro-h2 {
-            font-size: 2.827rem;
-        }
-
-        h3,
-        .retro-h3 {
-            font-size: 1.999rem;
-        }
-
-        h4,
-        .retro-h4 {
-            font-size: 1.414rem;
-        }
-
-        h5,
-        .retro-h5 {
-            font-size: 1.121rem;
-        }
-
-        h6,
-        .retro-h6 {
-            font-size: .88rem;
-        }
-
-        small,
-        .retro-small {
-            font-size: .707em;
-        }
-
-        /* https://github.com/mrmrs/fluidity */
-
-        img,
-        canvas,
-        iframe,
-        video,
-        svg,
-        select,
-        textarea {
-            max-width: 100%;
-        }
-
-        html,
-        body {
-            background-color: #222;
-            min-height: 100%;
-        }
-
-        html {
-            font-size: 18px;
-        }
-
-        body {
-            color: #fafafa;
-            font-family: "Courier New";
-            line-height: 1.45;
-            margin: 6rem auto 1rem;
-            max-width: 48rem;
-            padding: .25rem;
-        }
-
-        pre {
-            background-color: #333;
-        }
-
-        blockquote {
-            border-left: 3px solid #01ff70;
-            padding-left: 1rem;
         }
     }
 }

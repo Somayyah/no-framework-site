@@ -28,8 +28,12 @@ body {
         grid-area: 2 / 5 / 11 / 10;
     }
 
-    .youtube {
+    .tamanotchi {
         grid-area: 2 / 3 / 4 / 4;
+    }
+
+    .nekoweb-btn {
+        grid-area: 1 / 1 / 2 / 3;
     }
 
     .social {
@@ -44,7 +48,7 @@ body {
         grid-area: 2 / 10 / 11 / 12;
     }
 
-    .chinese{
+    .chinese {
         grid-area: 1 / 12 / 11 / 13;
     }
 }
