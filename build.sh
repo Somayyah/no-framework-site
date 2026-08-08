@@ -56,6 +56,8 @@ cp "$TMP_REPO/tags.json" "$PUBLIC/tags/"
 echo "Generating tag pages..."
 bun build/build-tags.js "$TMP_REPO"
 bun build/build.js "$TMP_REPO"
+bun build/build.js "$TMP_REPO"
+bun build/build-chinese.js "$TMP_REPO"
 echo "Generating RSS feed..."
 bun build/build-rss.js "$TMP_REPO"
 

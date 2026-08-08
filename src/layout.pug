@@ -32,12 +32,11 @@ html(lang="en")
       link(rel="alternate" type="application/rss+xml" title=siteTitle href="/rss.xml")
     block head_extra
 
-  body
+  body.bg
     include html/includes/header
     include html/includes/nav
 
     section.music 
-      p cassette 
 
     include html/includes/miscl
       
@@ -45,12 +44,8 @@ html(lang="en")
       block content
 
     section.youtube 
-      p YouTube
 
     include html/includes/_home-social
     section.journal 
-      p my journal
-    section.empty 
-      p empty
-      
-    include html/includes/footer
+    
+    include html/includes/_chinese

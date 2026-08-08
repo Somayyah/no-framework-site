@@ -3,22 +3,30 @@
 .header {
     display: flex;
     align-items: center;
-    color: colors.$dark-teal;
+    // background: black;
+    //border-top: 1px solid colors.$white;
+    //border-left: 1px solid colors.$white;
+    margin-top: 0.5rem;
 
     a {
-        margin-left: 1rem;
-        font-size: 3rem;
-        font-style: none;
-        text-decoration-style: none;
-        color: colors.$dark-teal;
+        display: flex;
+        align-items: center;
+        align-self: stretch;
+        font-size: clamp(2em, 8vh, 6em);
+        line-height: 1;
+        color: colors.$white;
+        text-decoration: none;
+    }
+
+    img {
+        height: 50px;
+        margin-left: auto;
+        margin-right: 1rem;
     }
 
     p {
-        color: colors.$ink-black;
+        color: colors.$white;
         font-size: 1.2rem;
         margin-left: 1rem;
     }
-
-    background-color: colors.$bubblegum-pink;
-
 }

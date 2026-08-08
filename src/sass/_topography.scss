@@ -1,9 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Expletus+Sans&display=swap');
+
+
+.black-ops-one-regular {
+  font-family: "Black Ops One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+.expletus-sans {
+  font-family: "Expletus Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
 body {
 
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Expletus Sans", sans-serif;
     main {
         pre.saying {
             font-family: monospace;
+        }
+    }
+
+    header.header{
+        a{
+            font-family: "Black Ops One", system-ui;
         }
     }
 }

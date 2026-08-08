@@ -5,7 +5,6 @@ const yaml = require("js-yaml");
 const configPath = "src/site.yaml";
 const contentDir = process.argv[2] || "/tmp/content-repo";
 const varsOut = "src/html/includes/_site-vars.pug";
-const footerOut = "src/html/includes/footer.pug";
 const homeRightOut = "src/html/includes/_home-right.pug";
 const homeSocialOut = "src/html/includes/_home-social.pug";
 const navLinksOut = "src/html/includes/_nav-links.pug";
@@ -42,20 +41,6 @@ if (config.logo) {
   }
 }
 fs.writeFileSync(varsOut, varsPug.trimEnd());
-
-//
-// footer.pug — full footer generated from site.yaml
-// Uses tabs to match the rest of the project's Pug indentation style
-//
-const T = "\t";
-
-let footerPug = "footer.footer\n";
-if (config.footer) {
-  const footerText = config.footer.replace(/\{year\}/g, new Date().getFullYear());
-  footerPug += T + T + `p ${footerText}\n`;
-}
-
-fs.writeFileSync(footerOut, footerPug);
 
 //
 // _home-right.pug — homepage right column (GPG key + social)
@@ -136,10 +121,11 @@ for (const item of navItems) {
   if (icon) {
     // Icon only — hide text, show aria-label
     if (item.external) {
-      navPug += `li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}") #[i(class="${icon}")]\n`;
+      navPug += `li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}") #[i(class="${icon}")] #[span ... ${safeName}]\n`;
     } else {
-      navPug += `li: a(href="${safeUrl}" class=(page === "${pageId}" ? "active" : "") aria-label="${safeName}") #[i(class="${icon}")]\n`;
+      navPug += `li: a(href="${safeUrl}" class=(page === "${pageId}" ? "active" : "") aria-label="${safeName}") #[i(class="${icon}")] #[span ... ${safeName}]\n`;
     }
+    navPug += ``
   } else {
     // Text only
     if (item.external) {
@@ -260,21 +246,15 @@ if (config.cowsay) {
 fs.writeFileSync(homeCowsayOut, cowsayPug);
 
 //
-// miscl.pug — my favorite buttons and sites
+// miscl.pug — guestbook
 //
 let misclPug = "";
 
-if (config.buttons) {
-  misclPug += `section.miscl\n`;
-  misclPug += `  section.favorite-sites\n`;
-  misclPug += `    h2 My favorite websites\n`;
-  misclPug += `    ul.sites\n`;
-  for (const site of config.buttons) {
-    const embedd = site.embedd || "";
-    misclPug += `      li.site\n`;
-    misclPug += `        | ${embedd}\n`;
-  }
-}
+misclPug += `section.miscl\n`;
+misclPug += `  .guestbook-entries#HCB_comment_box\n`;
+misclPug += `    p Loading guestbook...\n`;
+misclPug += `  script(type="text/javascript" id="hcb").\n`;
+misclPug += `    /*<!--*/ if(!window.hcb_user){hcb_user={};} (function(){var s=document.createElement("script"), l=hcb_user.PAGE || (""+window.location).replace(/'/g,"%27"), h="https://www.htmlcommentbox.com";s.setAttribute("type","text/javascript");s.setAttribute("src", h+"/jread?page="+encodeURIComponent(l).replace("+","%2B")+"&opts=16798&num=10&ts=1786180226481");if (typeof s!="undefined") document.getElementsByTagName("head")[0].appendChild(s);})(); /*-->*/\n`;
 
 fs.writeFileSync(misclOut, misclPug);
 console.log("Site config generated");

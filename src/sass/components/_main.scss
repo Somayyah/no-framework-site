@@ -3,13 +3,13 @@
 main {
 
     h2 {
-        font-size: 2rem;
+        font-size: 1.5rem;
     }
 
     overflow: scroll;
-    background-color: colors.$white;
-    color: colors.$dark-teal;
-
+    color: colors.$white;
+border: 1px solid colors.$white;
+    background-color: rgba($color: colors.$ink-black, $alpha: 0.7);
     pre.saying {
         font-size: 0.2rem;
         line-height: 1.1;
@@ -27,7 +27,7 @@ main {
 
         border: 1px solid colors.$dark-teal;
         padding: 0.5rem;
-        background: colors.$golden-pollen;
+        background: colors.$dark-teal;
 
         header {
             display: flex;
@@ -46,8 +46,9 @@ main {
             white-space: pre;
             overflow: clip;
             margin-top: 1rem;
-            background: colors.$golden-pollen;
+            background: colors.$white;
             border: 1px solid colors.$dark-teal;
+            color: colors.$dark-teal;
             padding: 0.5rem;
         }
 

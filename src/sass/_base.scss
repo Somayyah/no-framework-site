@@ -2,7 +2,15 @@
 
 body {
 
+    // background-color: colors.$ink-black;
     color: colors.$bubblegum-pink;
-    background-color: colors.$white;
+    background-image: url('/images/bg.gif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 
+    &>* {
+        // padding: 0.1rem;
+        // border-radius: 0.5rem;
+    }
 }
