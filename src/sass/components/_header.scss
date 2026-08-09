@@ -15,6 +15,7 @@
         font-size: clamp(2em, 8vh, 6em);
         line-height: 1;
         text-decoration: none;
+        text-shadow: colors.$golden-pollen 2px 3px;
     }
 
     img {
@@ -27,5 +28,10 @@
         font-size: 1.5rem;
         margin-left: 1rem;
         align-self: center;
+        animation: typewriter;
     }
+}
+
+@keyframes typewriter {
+    
 }

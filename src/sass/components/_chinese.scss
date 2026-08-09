@@ -3,7 +3,7 @@
 
 .chinese {
     @include carousel.carousel-vertical(10s);
-    // background: black;
+    background: colors.$ink-black;
     border: 1px solid colors.$ocean-blue;
     color: colors.$golden-pollen;
     margin-top: 0.5rem;
@@ -21,6 +21,6 @@
     a {
         text-decoration: none;
         color: inherit;
-        font-size: 1.5rem;
+        font-size: 1rem;
     }
 }

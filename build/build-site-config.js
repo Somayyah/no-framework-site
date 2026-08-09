@@ -5,7 +5,7 @@ const yaml = require("js-yaml");
 const configPath = "src/site.yaml";
 const contentDir = process.argv[2] || "/tmp/content-repo";
 const varsOut = "src/html/includes/_site-vars.pug";
-const homeRightOut = "src/html/includes/_home-right.pug";
+const bannerOut = "src/html/includes/_banner.pug";
 const homeSocialOut = "src/html/includes/_home-social.pug";
 const navLinksOut = "src/html/includes/_nav-links.pug";
 const homePostsOut = "src/html/includes/_home-posts.pug";
@@ -43,34 +43,39 @@ if (config.logo) {
 fs.writeFileSync(varsOut, varsPug.trimEnd());
 
 //
-// _home-right.pug — homepage right column (GPG key + social)
+// _banner.pug - Header + GPG Key
 //
-let homeRightPug = "";
+let bannerPug = "";
 const gpgPath = config.gpg_key
   ? path.join(contentDir, config.gpg_key)
   : null;
 
+/*
+section.gpg-key
+    h1.banner
+        | Hey! 
+        | I'm Sumaia.
+    button.copy-btn 🔐
+*/
+
 if (gpgPath && fs.existsSync(gpgPath)) {
   const gpgContent = fs.readFileSync(gpgPath, "utf8");
-  const escaped = gpgContent
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-  homeRightPug += `section.gpg-key\n`;
-  homeRightPug += `  header.gpg-header\n`;
-  homeRightPug += `    h2 GPG Public Key\n`;
-  homeRightPug += `    button.copy-btn Copy\n`;
-  homeRightPug += `  pre#gpg-key-text\n`;
-  const lines = escaped.split("\n");
-  for (const l of lines) {
-    homeRightPug += `      | ${l}\n`;
-  }
-  homeRightPug += `  script.\n`;
-  homeRightPug += `    document.querySelector('.copy-btn').addEventListener('click',function(){var t=document.getElementById('gpg-key-text').textContent;navigator.clipboard.writeText(t).then(function(){var b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy'},2000)})})\n`;
-  if (config.gpg_fingerprint) {
-    homeRightPug += `  p.fingerprint ${config.gpg_fingerprint}\n`;
-  }
+  const escapedGpg = gpgContent.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n");
+
+  fs.mkdirSync("public/js", { recursive: true });
+  fs.writeFileSync("public/js/gpg-key.js", `window.GPG_KEY = '${escapedGpg}';\n`);
+
+  bannerPug += `section.gpg-key\n`;
+  bannerPug += `    h1.banner\n`;
+  bannerPug += `        | Hey!\n`;
+  bannerPug += `        | I'm Sumaia.\n`;
+  bannerPug += `    script(type="text/javascript" src="/js/gpg-key.js")\n`;
+  bannerPug += `    button.copy-btn 🔐\n`;
+  bannerPug += `    script.\n`;
+  bannerPug += `      document.querySelector('.copy-btn').addEventListener('click',function(){navigator.clipboard.writeText(window.GPG_KEY).then(function(){var b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(function(){b.textContent='🔐'},2000)})})\n`;
+  /*if (config.gpg_fingerprint) {
+    bannerPug += `  p.fingerprint ${config.gpg_fingerprint}\n`;
+  }*/
 }
 
 let homeSocialPug = "";
@@ -92,20 +97,7 @@ if (config.social && config.social.length > 0) {
 
 fs.writeFileSync(homeSocialOut, homeSocialPug);
 
-if (config.cowsay) {
-  const emailAddr = (config.social || []).find(s => s.name === 'Email')?.url?.replace('mailto:', '') || '';
-  const emailHtml = emailAddr
-    ? `  a.contact-link(href="mailto:${emailAddr}") ${emailAddr}\n`
-    : '';
-  homeRightPug += `  section.contact-me\n`;
-  homeRightPug += `    h2 Get in Touch\n`;
-  homeRightPug += `    p Have something to say? Send an email, \n`;
-  homeRightPug += "    " + emailHtml + '\n';
-  homeRightPug += `    p.contact-note You can encrypt your message using the GPG key above.\n`;
-  homeRightPug += `// include _home-cowsay\n`;
-}
-
-fs.writeFileSync(homeRightOut, homeRightPug);
+fs.writeFileSync(bannerOut, bannerPug);
 
 //
 // _nav-links.pug — nav bar links generated from site.yaml
@@ -166,8 +158,8 @@ if (fs.existsSync(postsDir)) {
     postsPug += `nav.home-cards(aria-label="Recent posts")\n`;
     for (const p of recent) {
       postsPug += `  a.card(href="${p.url}")\n`;
-      postsPug += `  span.card-title ${p.title} .... \n`;
-      if (p.date) postsPug += `    span.card-date ${p.date}\n`;
+      postsPug += `    span.card-title ${p.title} ...\n`;
+      if (p.date) postsPug += `      span.card-date ${p.date}\n`;
     }
   }
 }

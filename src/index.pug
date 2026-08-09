@@ -5,9 +5,33 @@ block vars
 	- var title = siteTitle
 
 block content
-	h2 Welcome
-	p Here I write on anything comes to my mind from info-dumping to documenting my tech experiments in various fields like programming, reverse engineering and computer networking.
-	p If you like to read about how I build and break systems and learn by actually doing then you've come to the right place!
-	include html/includes/_home-saying
-	include html/includes/_home-right
+
+	include html/includes/_banner
+
+	p A network automation engineer by trade, I worked at Cisco for 5 years, with technilogies such as ISE, AAA, and different IaC technologies such as Ansible, terraform, git, HashiCorp Vault ... etc. 
+	
+	p But that's my day job, off the clock I'm pulling apart binaries, playing around with the Linux kernel flags and writing about low level stuff because I like understanding things from the bottom up.
+	
+	h2 Can't trace it? Can't trust it.
+
+	p 
+		| I run a #[a(href="https://youtube.com/@sumaiiaaa-o5n") YouTube channel] where I break things on camera, I'm slowly learning Chinese 
+		span(style="color: #E84855;") 你好! 
+		and getting into digital art!
+
+	h2 This site is where I write about whatever I like 
+	p I'm a firm believer in the indie web, and I'd rather a 100 authentic followers who stumbled on my website by mistake and loved it than a million bots keeping tabs on me in the meta sphere.
+
+	p I don't like tying myself to a schedule or a metric, therefore this site is to stay under construction forever! Don't expect "professionalism" or SEO enhanced content (Is SEO even still a thing in the age of AI? well it's someone's else's battle) 
+	
+	p I began with a CSS grid layout, then filled the areas with a color scheme I liked, then I was like, how about I use the colors for borders and fonts only while keeping the background black, few days later I have a guestbook and a virtual pet to care for :)
+	
+	p Are you as motivated by the love for the process and understanding of how things work from the ground up? If yes, then have a seat.
+	
+	section.contact-me
+		h2 Get in Touch
+		p Have something to say? Send an email, 
+		a.contact-link(href="mailto:suma11aaa@tutamail.com") suma11aaa@tutamail.com
+		p.contact-note You can encrypt your message using the GPG key above.
+
 	include html/includes/_home-posts

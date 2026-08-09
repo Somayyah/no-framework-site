@@ -7,6 +7,13 @@
     color: colors.$dark-teal;
 
     ul.social-links {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        height: 100%;
+        margin-left: 50%;
+        padding-top: 5%;
+        padding-bottom: 5%;
         li {
             display: inline;
         }
@@ -21,6 +28,6 @@
         background: black;
         padding: 0 0.4em;
         color: colors.$golden-pollen;
-        font-size: 0.7rem;
+        font-size: 0.6rem;
     }
 }

@@ -22,9 +22,9 @@ nav:
     url: /tags/tags.html
     page: tags
     icon: fa-solid fa-tags
-  - name: Projects
+  - name: Work
     url: /projects/projects.html
-    page: projects
+    page: work
     icon: fa-solid fa-diagram-project
   - name: Portal
     url: /portal/portal.html
@@ -49,7 +49,8 @@ social:
     icon: fa-brands fa-mastodon
     placeholder: true
   - name: Email
-    url: "suma11aaa@tutamail.com"
+    url: "mailto:suma11aaa@tutamail.com"
+    icon: fa-regular fa-at
 
 buttons:
   - name: ari.lt 

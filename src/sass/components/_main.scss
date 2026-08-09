@@ -2,17 +2,19 @@
 
 main {
 
-    h2 {
-        font-size: 1.5rem;
+    h1:nth-of-type(1) {
+        
+        font-size: 3rem;
     }
 
     overflow: scroll;
     color: colors.$white;
     border: 1px solid colors.$white;
-    background-color: rgba($color: colors.$ink-black, $alpha: 0.7);
+    background-color: rgba($color: colors.$ink-black, $alpha: 0.9);
 
     pre.saying {
         font-size: 0.2rem;
+        color: colors.$bubblegum-pink;
         line-height: 1.1;
         overflow-x: auto;
         white-space: pre;
@@ -24,50 +26,32 @@ main {
         margin: 1rem;
     }
 
-    section.gpg-key {
-
-        border: 1px solid colors.$dark-teal;
-        padding: 0.5rem;
-        background: colors.$dark-teal;
-
-        header {
-            display: flex;
-            justify-content: space-between;
-
-            button {
-                background-color: colors.$dark-teal;
-                color: colors.$white;
-                border-style: none;
-            }
-        }
-
-        pre {
-            font-size: 0.8rem;
-            line-height: 1.1;
-            white-space: pre;
-            overflow: clip;
-            margin-top: 1rem;
-            background: colors.$white;
-            border: 1px solid colors.$dark-teal;
-            color: colors.$dark-teal;
-            padding: 0.5rem;
-        }
-
+    a {
+        color: colors.$bubblegum-pink;
     }
 
     section.contact-me {
+
+        border: 1px solid colors.$white;
+        padding: 1rem;
+        padding-top: 0rem;
+        background-color: colors.$ink-black;
         &>* {
             margin-top: 1rem;
         }
+        color: colors.$white;
     }
 
     nav.home-cards {
+
         &>* {
             margin-top: 1rem;
         }
 
         a {
             display: block;
+
+            font-size: 0.8rem;
 
             .card-date {
                 font-size: 0.7rem;
@@ -77,137 +61,201 @@ main {
         }
     }
 
-    .post-body {
-
-        pre, code {
-            font-family: Menlo, Monaco, "Courier New", monospace;
-        }
-
-        pre {
-            padding: .5rem;
-            line-height: 1.25;
-            overflow-x: scroll;
-            background-color: rgba(26, 26, 46, 0.8);
-        }
-
-        code {
-            background: rgba(26, 26, 46, 0.8);
-            padding: 0.15em 0.4em;
-            border-radius: 3px;
-            font-size: 0.9em;
-        }
-
-        pre code {
-            background: none;
-            padding: 0;
-        }
-
-        blockquote {
-            border-left: 3px solid colors.$golden-pollen;
-            padding-left: 1rem;
-            margin: 1rem 0;
-            color: #aaa;
-        }
-
-        a {
-            color: colors.$ocean-blue;
-            text-decoration: underline;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            margin: 1.2rem 0 0.5rem;
-            font-weight: bold;
-            color: colors.$golden-pollen;
-        }
-
-        h1 { font-size: 1.6rem; }
-        h2 { font-size: 1.3rem; }
-        h3 { font-size: 1.1rem; }
-        h4 { font-size: 1rem; }
-
-        p {
+    .post {
+        .meta, .description, h1:nth-of-type(1) {
             margin-bottom: 1rem;
-            line-height: 1.6;
         }
 
-        ul, ol {
-            margin: 0.5rem 0;
-            padding-left: 1.5rem;
-        }
+        .post-body {
 
-        li { margin: 0.3rem 0; }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 1rem 0;
-        }
-
-        th, td {
-            border: 1px solid #333;
-            padding: 0.5rem;
-            text-align: left;
-        }
-
-        th {
-            background: rgba(26, 26, 46, 0.8);
-        }
-
-        img {
-            max-width: 100%;
-            border-radius: 4px;
-        }
-
-        @media print {
-            *, *:before, *:after {
-                background: transparent !important;
-                color: #000 !important;
-                box-shadow: none !important;
-                text-shadow: none !important;
+            pre {
+                padding: .5rem;
+                line-height: 1.25;
+                overflow-x: scroll;
+                background-color: colors.$dark-teal;
             }
 
-            a, a:visited {
+            code {
+                background-color: colors.$dark-teal;
+                padding: 0.15em 0.4em;
+                border-radius: 3px;
+                font-size: 0.9em;
+            }
+
+            pre code {
+                background: none;
+                padding: 0;
+                margin-bottom: 1rem;
+            }
+
+            blockquote {
+                border-left: 3px solid colors.$golden-pollen;
+                padding-left: 1rem;
+                margin: 1rem 0;
+                color: #aaa;
+            }
+
+            a {
+                color: colors.$bubblegum-pink;
                 text-decoration: underline;
             }
 
-            a[href]:after {
-                content: " (" attr(href) ")";
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                margin: 1.2rem 0 0.5rem;
+                font-weight: bold;
+            
             }
 
-            abbr[title]:after {
-                content: " (" attr(title) ")";
+            h1 {
+                font-size: 1.6rem;
             }
 
-            a[href^="#"]:after,
-            a[href^="javascript:"]:after {
-                content: "";
+            h2 {
+                font-size: 1.3rem;
             }
 
-            pre, blockquote {
-                border: 1px solid #999;
-                page-break-inside: avoid;
+            h3 {
+                font-size: 1.1rem;
             }
 
-            thead {
-                display: table-header-group;
+            h4 {
+                font-size: 1rem;
             }
 
-            tr, img {
-                page-break-inside: avoid;
+            p {
+                margin-bottom: 1rem;
+                line-height: 1.6;
+            }
+
+            ul,
+            ol {
+                margin: 0.5rem 0;
+                padding-left: 1.5rem;
+                list-style: circle;
+            }
+
+            .goat-diagram svg {
+                filter: invert(1) hue-rotate(180deg);
+            }
+
+            li {
+                margin: 0.3rem 0;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                margin: 1rem 0;
+            }
+
+            th,
+            td {
+                border: 1px solid #333;
+                padding: 0.5rem;
+                text-align: left;
+            }
+
+            th {
+                background: rgba(26, 26, 46, 0.8);
             }
 
             img {
-                max-width: 100% !important;
+                max-width: 100%;
+                border-radius: 4px;
             }
 
-            p, h2, h3 {
-                orphans: 3;
-                widows: 3;
-            }
+            @media print {
 
-            h2, h3 {
-                page-break-after: avoid;
+                *,
+                *:before,
+                *:after {
+                    background: transparent !important;
+                    color: #000 !important;
+                    box-shadow: none !important;
+                    text-shadow: none !important;
+                }
+
+                a,
+                a:visited {
+                    text-decoration: underline;
+                }
+
+                a[href]:after {
+                    content: " (" attr(href) ")";
+                }
+
+                abbr[title]:after {
+                    content: " (" attr(title) ")";
+                }
+
+                a[href^="#"]:after,
+                a[href^="javascript:"]:after {
+                    content: "";
+                }
+
+                pre,
+                blockquote {
+                    border: 1px solid #999;
+                    page-break-inside: avoid;
+                }
+
+                thead {
+                    display: table-header-group;
+                }
+
+                tr,
+                img {
+                    page-break-inside: avoid;
+                }
+
+                img {
+                    max-width: 100% !important;
+                }
+
+                p,
+                h2,
+                h3 {
+                    orphans: 3;
+                    widows: 3;
+                }
+
+                h2,
+                h3 {
+                    page-break-after: avoid;
+                }
             }
         }
+    }
+
+    .post-list {
+        &>* {
+            margin-top: 1rem;
+        }
+
+        .post-item {
+            a {
+                display: inline-block;
+                font-size: 0.8rem;
+            }
+
+            .date {
+                font-size: 0.7rem;
+                font-weight: 100;
+                margin-left: 1rem;
+
+                color: colors.$white;
+
+                &::before {
+                    content: "... ";
+                    color: colors.$white;
+                }
+            }
+        }
+
     }
 }

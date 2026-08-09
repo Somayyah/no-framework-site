@@ -1,0 +1,8 @@
+section.gpg-key
+    h1.banner
+        | Hey!
+        | I'm Sumaia.
+    script(type="text/javascript" src="/js/gpg-key.js")
+    button.copy-btn 🔐
+    script.
+      document.querySelector('.copy-btn').addEventListener('click',function(){navigator.clipboard.writeText(window.GPG_KEY).then(function(){var b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(function(){b.textContent='🔐'},2000)})})

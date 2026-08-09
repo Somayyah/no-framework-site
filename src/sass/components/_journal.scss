@@ -5,7 +5,6 @@
     background: black;
     border: 1px solid colors.$golden-pollen;
     padding: 0.5rem;
-
     &::before {
         content: "Journal";
         position: absolute;
@@ -19,6 +18,7 @@
 
     #journal-status {
         margin-top: 0.5rem;
+        overflow: scroll;
 
         p {
             color: colors.$golden-pollen;
@@ -27,7 +27,7 @@
 
             &::after {
                 content: "────୨ৎ────";
-                color: colors.$golden-pollen;
+                color: colors.$white;
                 font-size: 0.8rem;
                 display: block;
                 margin-top: 0.5rem;
