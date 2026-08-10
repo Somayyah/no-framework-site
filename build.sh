@@ -74,7 +74,7 @@ echo "Build complete! Serving on http://localhost:8000"
 python3 -m http.server 8000 -d public/ &
 SERVER_PID=$!
 
-bun x sass --watch "$SRC/sass/styles.scss:$PUBLIC/css/styles.css" --no-source-map &
+bun x sass --watch "$SRC/sass/styles.scss:$PUBLIC/css/styles.css" --no-source-map --style=compressed &
 SASS_PID=$!
 
 trap "kill $SERVER_PID $SASS_PID 2>/dev/null; exit" INT TERM
