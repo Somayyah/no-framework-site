@@ -12,6 +12,7 @@
         line-height: 1;
         text-decoration: none;
         animation: color-change 2s steps(1) infinite;
+        color: colors.$ink-black;
     }
 
     img {
@@ -27,7 +28,7 @@
 
         &::after {
             content: "";
-            animation: tagline-words 5s steps(1) infinite;
+            animation: tagline-words 2s infinite;
         }
     }
 }
@@ -68,32 +69,12 @@
 @keyframes color-change {
 
     0%,
-    20% {
-        text-shadow: colors.$golden-pollen 2px 3px;
-        color: colors.$ink-black;
+    50% {
+        text-shadow: colors.$bubblegum-pink 2px 3px;
     }
 
-    20%,
-    40% {
-        text-shadow: colors.$golden-pollen -3px -2px;
-        color: colors.$ink-black;
-    }
-
-    40%,
-    60% {
-        text-shadow: colors.$golden-pollen 2px 3px;
-        color: colors.$ink-black;
-    }
-
-    60%,
-    80% {
-        text-shadow: colors.$golden-pollen -3px -2px;
-        color: colors.$ink-black;
-    }
-
-    80%,
+    50%,
     100% {
-        text-shadow: colors.$golden-pollen 2px 3px;
-        color: colors.$ink-black;
+        text-shadow: colors.$bubblegum-pink -3px -2px;
     }
 }
