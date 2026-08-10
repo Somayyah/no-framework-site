@@ -4,7 +4,7 @@ include html/includes/_site-vars
 
 block vars
   - var page = ""
-  - var description = siteTagline || ""
+  - var description = siteTagline || "Reverse engineering, Linux deep dives, and things I learned the hard way"
   - var pageUrl = ""
   - var canonical = ""
 
@@ -24,7 +24,6 @@ html(lang="en")
       meta(property="og:description" content=description)
     meta(property="og:url" content=canonical || siteUrl + (pageUrl || "/"))
     meta(property="og:type" content="website")
-    meta(name="twitter:card" content="summary")
     link(rel="icon" type="image/svg+xml" href="/favicon.svg")
     link(rel="stylesheet" href="/css/styles.css")
     link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")

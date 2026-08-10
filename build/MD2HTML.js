@@ -81,6 +81,8 @@ const rawDate = frontmatter.date || '';
 const { iso: dateIso, display: dateDisplay } = formatDate(rawDate);
 const description = frontmatter.description || '';
 const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+const tagsDesc = tags.length > 0 ? '. Topics: ' + tags.join(', ') : '';
+const fullDescription = description ? description + tagsDesc : tagsDesc.replace('. Topics: ', 'Topics: ');
 
 let tagsHtml = '';
 if (tags.length > 0) {
@@ -98,7 +100,7 @@ const pageUrl = `/${category}/${base}.html`;
 const canonical = siteUrl + pageUrl;
 
 const safeTitle = title.replace(/"/g, '\\"').replace(/`/g, '\\`');
-const safeDesc = description.replace(/"/g, '\\"').replace(/`/g, '\\`');
+const safeDesc = fullDescription.replace(/"/g, '\\"').replace(/`/g, '\\`');
 
 const pugContent = `extends ../../../layout.pug
 block vars
@@ -126,7 +128,7 @@ const html = pug.render(pugContent, {
   title: title,
   date: dateIso,
   dateDisplay: dateDisplay,
-  description: description,
+  description: fullDescription,
   contentHtml: htmlContent,
   tagsHtml: tagsHtml,
   pageUrl: pageUrl,
