@@ -3,7 +3,7 @@
 main {
 
     h1:nth-of-type(1) {
-        
+
         font-size: 3rem;
     }
 
@@ -36,9 +36,11 @@ main {
         padding: 1rem;
         padding-top: 0rem;
         background-color: colors.$ink-black;
+
         &>* {
             margin-top: 1rem;
         }
+
         color: colors.$white;
     }
 
@@ -61,8 +63,38 @@ main {
         }
     }
 
+    .post-list {
+        &>* {
+            margin-top: 1rem;
+        }
+
+        .post-item {
+            a {
+                display: inline-block;
+                font-size: 0.8rem;
+            }
+
+            .date {
+                font-size: 0.7rem;
+                font-weight: 100;
+                margin-left: 1rem;
+
+                color: colors.$white;
+
+                &::before {
+                    content: "... ";
+                    color: colors.$white;
+                }
+            }
+        }
+
+    }
+
     .post {
-        .meta, .description, h1:nth-of-type(1) {
+
+        .meta,
+        .description,
+        h1:nth-of-type(1) {
             margin-bottom: 1rem;
         }
 
@@ -108,7 +140,7 @@ main {
             h6 {
                 margin: 1.2rem 0 0.5rem;
                 font-weight: bold;
-            
+
             }
 
             h1 {
@@ -232,30 +264,4 @@ main {
         }
     }
 
-    .post-list {
-        &>* {
-            margin-top: 1rem;
-        }
-
-        .post-item {
-            a {
-                display: inline-block;
-                font-size: 0.8rem;
-            }
-
-            .date {
-                font-size: 0.7rem;
-                font-weight: 100;
-                margin-left: 1rem;
-
-                color: colors.$white;
-
-                &::before {
-                    content: "... ";
-                    color: colors.$white;
-                }
-            }
-        }
-
-    }
 }

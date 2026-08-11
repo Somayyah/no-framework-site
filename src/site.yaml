@@ -43,10 +43,6 @@ social:
     url: "https://linktr.ee/sumaiiaa"
     icon: fa-solid fa-tree
     placeholder: true
-  - name: Mastodon
-    url: ""
-    icon: fa-brands fa-mastodon
-    placeholder: true
   - name: Email
     url: "mailto:suma11aaa@tutamail.com"
     icon: fa-regular fa-at

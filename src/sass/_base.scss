@@ -20,6 +20,20 @@ body {
     &>* {
         scrollbar-color: colors.$bubblegum-pink colors.$golden-pollen;
         scrollbar-width: 10px;
+    }
+}
 
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.5em 1em;
+    background: black;
+    color: colors.$golden-pollen;
+    border: 1px solid colors.$golden-pollen;
+
+    &:focus {
+        top: 0.5rem;
     }
 }

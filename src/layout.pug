@@ -24,6 +24,11 @@ html(lang="en")
       meta(property="og:description" content=description)
     meta(property="og:url" content=canonical || siteUrl + (pageUrl || "/"))
     meta(property="og:type" content="website")
+    meta(name="twitter:card" content="summary")
+    if canonical
+      meta(property="og:image" content=siteUrl + "/images/og-image.png")
+    else if siteUrl
+      meta(property="og:image" content=siteUrl + "/images/og-image.png")
     link(rel="icon" type="image/svg+xml" href="/favicon.svg")
     link(rel="stylesheet" href="/css/styles.css")
     link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
@@ -36,8 +41,9 @@ html(lang="en")
     include html/includes/header
     include html/includes/nav
     
+    a.skip-link(href="#main-content") Skip to content
     section.music
-      button.player-btn 𝄞⨾💿✮˚.⋆
+      button.player-btn(aria-label="Play music") 𝄞⨾💿✮˚.⋆
       audio#track
         source(src="audio/lofi.mp3" type="audio/mpeg")
 
