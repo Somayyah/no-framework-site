@@ -32,7 +32,7 @@ echo "Generating site config from site.yaml..."
 bun build/build-site-config.js "$TMP_REPO"
 echo "Compiling SASS..."
 mkdir -p "$PUBLIC/css"
-bun x sass "$SRC/sass/styles.scss" "$PUBLIC/css/styles.css" --no-source-map
+bun x sass "$SRC/sass/styles.scss" "$PUBLIC/css/styles.css" --no-source-map --style=compressed
 echo "Compiling Pug templates..."
 for i in side-ventures portal posts projects; do
 	for file in "${TMP_REPO}"/"${i}"/*; do
