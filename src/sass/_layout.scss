@@ -24,6 +24,45 @@ body {
 
     main {
         grid-area: 2 / 5 / 11 / 10;
+
+        .index {
+            display: grid;
+
+            grid-template-columns: repeat(7, 1fr);
+            grid-template-rows: auto;
+            gap: 1rem;
+
+            .more {
+                grid-column: span 2 / span 3;
+                grid-row: span 4 / span 4;
+                grid-column-start: 5;
+                grid-row-start: 1;
+                height: auto;
+            }
+
+            .who {
+                grid-column: span 5 / span 4;
+                grid-row: span 4 / span 4;
+                grid-column-start: 1;
+                grid-row-start: 1;
+
+                height: auto;
+            }
+
+            .what {
+                grid-column: span 3 / span 3;
+                grid-row: span 3 / span 3;
+                grid-row-start: 5;
+            }
+
+            .where{
+                grid-column: span 4 / span 4;
+                grid-row: span 5 / span 5;
+                grid-row-start: 5;
+
+            }
+        }
+
     }
 
     .tamanotchi {
@@ -37,6 +76,7 @@ body {
     .youtube {
         grid-area: 2 / 1 / 4 / 3;
     }
+
     .social {
         grid-area: 4 / 3 / 6 / 4;
     }

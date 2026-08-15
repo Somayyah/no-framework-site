@@ -1,0 +1,14 @@
+@use '../colors';
+
+@mixin title($content: "", $color: #ffffff) {
+    &::before {
+        content: "#{$content}";
+        position: absolute;
+        top: -0.6em;
+        left: 1em;
+        background: colors.$ink-black;
+        padding: 0 0.4em;
+        color: $color;
+        font-size: 0.7rem;
+    }
+}

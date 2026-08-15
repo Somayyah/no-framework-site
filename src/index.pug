@@ -7,6 +7,38 @@ block vars
 
 block content
 	
-	include html/includes/_home-about
+	section.index 
+		img.astro(src="/images/spacesuite.png" alt="")
+		section.who
+			h1.banner
+				| Hey!
+				| I'm Sumaia.
 
-	include html/includes/_home-posts
+			p I'm a network automation engineer by trade who've been working at Cisco for 5 years with an experience in ISE, AAA, and different IaC technologies such as Ansible, terraform, git, HashiCorp Vault ... etc. 
+			
+			p Off the clock I'm pulling apart binaries, playing around with the Linux kernel flags and writing about low level stuff because I like understanding things from the bottom up.
+
+		section.what
+			h2 Here I write about whatever
+			p I believe in the indie web, and I'd rather 100 authentic followers who love my website and work than million bots keeping tabs on me in the meta sphere.
+			p I don't like tying myself to a schedule or a metric, therefore this site is to stay under construction forever! Don't expect "professionalism" or SEO enhanced content 
+				em Is SEO even still a thing in the age of AI? well it's someone's else's battle not mine) 
+			
+			h2 Are you as in love with the process as I am? If yes, then have a seat.
+
+		section.where
+			section.gpg-key
+				script(type="text/javascript" src="/js/gpg-key.js")
+				button.copy-btn 🔐
+				script.
+					document.querySelector('.copy-btn').addEventListener('click',function(){navigator.clipboard.writeText(window.GPG_KEY).then(function(){var b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(function(){b.textContent='🔐'},2000)})})
+
+			include html/includes/_contact-me.pug
+
+		section.more 
+			h2 Can't trace it? Can't trust it.
+			p 
+				| I run a #[a(href="https://youtube.com/@sumaiiaaa-o5n") YouTube channel] where I break things on camera, I'm slowly learning Chinese 
+				span(style="color: #E84855;") 你好! 
+				and getting into digital art!
+		// include html/includes/_home-posts

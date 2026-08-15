@@ -1,4 +1,5 @@
 @use '../colors';
+@use '../mixins/sticky-note';
 
 main {
 
@@ -7,7 +8,8 @@ main {
         font-size: 3rem;
     }
 
-    overflow: scroll;
+    overflow-y: auto;
+    overflow-x: hidden;
     color: colors.$white;
     border: 1px solid colors.$white;
     background-color: rgba($color: colors.$ink-black, $alpha: 0.9);
@@ -30,18 +32,32 @@ main {
         color: colors.$bubblegum-pink;
     }
 
-    section.contact-me {
+    .index {
 
-        border: 1px solid colors.$white;
-        padding: 1rem;
-        padding-top: 0rem;
-        background-color: colors.$ink-black;
+        .who {}
 
-        &>* {
-            margin-top: 1rem;
+        .where {}
+
+        .what {}
+
+        img.astro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100px;
+            z-index: 0;
+            pointer-events: none;
+            animation: space-drift 60s ease-in-out infinite;
         }
 
-        color: colors.$white;
+    }
+
+    @keyframes space-drift {
+        0%   { transform: translate(2vw, 10vh) rotate(0deg); }
+        25%  { transform: translate(calc(100vw - 120px), 30vh) rotate(120deg); }
+        50%  { transform: translate(50vw, calc(100vh - 120px)) rotate(240deg); }
+        75%  { transform: translate(2vw, 50vh) rotate(360deg); }
+        100% { transform: translate(2vw, 10vh) rotate(480deg); }
     }
 
     nav.home-cards {

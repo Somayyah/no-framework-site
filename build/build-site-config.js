@@ -81,7 +81,7 @@ if (gpgPath && fs.existsSync(gpgPath)) {
 let homeSocialPug = "";
 if (config.social && config.social.length > 0) {
   homeSocialPug += `section.social\n`
-  homeSocialPug += `  img.img(src="images/reverseearth.gif ")\n`
+  homeSocialPug += `  img.img(src="/images/reverseearth.gif")\n`
   homeSocialPug += `  ul.social-links\n`;
   for (const s of config.social) {
     const safeUrl = s.url.replace(/"/g, "&quot;");
