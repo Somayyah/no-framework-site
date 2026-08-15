@@ -4,11 +4,11 @@ include html/includes/_site-vars
 
 block vars
   - var page = ""
-  - var description = siteTagline || ""
+  - var description = siteTagline || "Reverse engineering, Linux deep dives, and things I learned the hard way"
   - var pageUrl = ""
   - var canonical = ""
 
-html(lang="en" data-theme="light")
+html(lang="en")
   head
     title= title || siteTitle || "DEADBEEF"
     meta(charset="UTF-8")
@@ -25,160 +25,65 @@ html(lang="en" data-theme="light")
     meta(property="og:url" content=canonical || siteUrl + (pageUrl || "/"))
     meta(property="og:type" content="website")
     meta(name="twitter:card" content="summary")
+    if canonical
+      meta(property="og:image" content=siteUrl + "/images/og-image.png")
+    else if siteUrl
+      meta(property="og:image" content=siteUrl + "/images/og-image.png")
     link(rel="icon" type="image/svg+xml" href="/favicon.svg")
-    link(rel="preload" href="/fonts/Electrolize-Regular.woff2" as="font" type="font/woff2" crossorigin)
-    link(rel="preload" href="/fonts/Imprima-Regular.woff2" as="font" type="font/woff2" crossorigin)
-    link(rel="stylesheet" href="/css/main.css")
+    link(rel="stylesheet" href="/css/styles.css")
     link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
+    script(type="text/javascript" src="scripts/player.js" defer)
     if hasRss
       link(rel="alternate" type="application/rss+xml" title=siteTitle href="/rss.xml")
     block head_extra
 
-  body
-    .theme-texture
-    .theme-bg
-    .theme-backdrop
-    .theme-header
-      .header-inner
-        h1 DEADBEEF
-        img.cassette(data-src="/themes/deadbeef/images/cassette.gif" alt="Play music" title="Click to play/pause")
-    a.skip-link(href="#main-content") Skip to content
+  body.bg
+    include html/includes/header
     include html/includes/nav
-    block header
+    
+    a.skip-link(href="#main-content") Skip to content
+    section.music
+      button.player-btn(aria-label="Play music") 𝄞⨾💿✮˚.⋆
+      audio#track
+        source(src="audio/lofi.mp3" type="audio/mpeg")
 
+    include html/includes/miscl
+      
     main#main-content
       block content
 
-    block social
+    section.tamanotchi 
+      a(href="https://tamanotchi.world/36974c")
+        img(src="https://tamanotchi.world/i2/36974" alt="It's tamaNOTchi! Click to feed!")
 
-    include html/includes/footer
-    script.
-      (function(){
-        var isDeadbeef = document.getElementById('theme-deadbeef');
-        var active = isDeadbeef && isDeadbeef.checked;
-
-        // ── load deadbeef fonts CSS ──
-        if (active) {
-          var link = document.createElement('link');
-          link.rel = 'stylesheet';
-          link.href = '/css/deadbeef-fonts.css';
-          document.head.appendChild(link);
-        }
-
-        // ── lazy-load theme images ──
-        if (active) {
-          var imgs = document.querySelectorAll('img[data-src]');
-          imgs.forEach(function(img){ img.src = img.getAttribute('data-src'); });
-        }
-
-        // ── background grid ──
-        if (active) {
-          var bg = document.querySelector('.theme-bg');
-          if (bg) {
-            var COLS = 12;
-            var cellW = window.innerWidth / COLS;
-            var rows = Math.max(6, Math.ceil(window.innerHeight / cellW));
-            var sources = [
-              '/themes/deadbeef/images/background.jpg',
-              '/themes/deadbeef/images/background3.gif'
-            ];
-            var grid = [];
-            for (var r = 0; r < rows; r++) {
-              grid[r] = [];
-              for (var c = 0; c < COLS; c++) grid[r][c] = null;
-              var count = Math.random() < 0.4 ? 1 : (Math.random() < 0.5 ? 2 : 3);
-              var candidates = [];
-              for (var c = 0; c < COLS; c++) {
-                if (r > 0 && grid[r-1][c] !== null) continue;
-                candidates.push(c);
-              }
-              var cols = [];
-              while (cols.length < count && candidates.length > 0) {
-                var idx = Math.floor(Math.random() * candidates.length);
-                var col = candidates[idx];
-                var ok = true;
-                for (var k = 0; k < cols.length; k++) {
-                  if (Math.abs(cols[k] - col) <= 1) { ok = false; break; }
+    include html/includes/_home-social
+    section.journal
+      p#journal-status Loading...
+      script.
+          fetch('/status.txt')
+            .then(r => r.text())
+            .then(t => {
+              const container = document.getElementById('journal-status');
+              container.innerHTML = '';
+              t.trim().split('\n').forEach(line => {
+                if (line.trim()) {
+                  const p = document.createElement('p');
+                  p.textContent = line.trim();
+                  container.appendChild(p);
                 }
-                if (ok) { cols.push(col); candidates.splice(idx, 1); }
-                else { candidates.splice(idx, 1); }
-              }
-              for (var k = 0; k < cols.length; k++) {
-                grid[r][cols[k]] = sources[Math.floor(Math.random() * sources.length)];
-              }
-            }
-            bg.style.gridTemplateRows = 'repeat(' + rows + ', 1fr)';
-            for (var r = 0; r < rows; r++) {
-              for (var c = 0; c < COLS; c++) {
-                if (grid[r][c] !== null) {
-                  var img = document.createElement('img');
-                  img.src = grid[r][c];
-                  img.style.transform = 'rotate(' + (Math.random() * 7 - 3.5).toFixed(2) + 'deg)';
-                  bg.appendChild(img);
-                } else {
-                  bg.appendChild(document.createElement('div'));
-                }
-              }
-            }
-          }
-        }
-
-        // ── keyword effects ──
-        if (active) {
-          var keywords = ['programming','reverse','engineering','computer','networking','build','break','systems','info-dumping','experiments','tech','welcome','hello','debug','hack','code','binary','hex'];
-          var effects = [
-            function(e){e.style.color='#e63946';e.style.fontWeight='bold'},
-            function(e){e.style.color='#ff6b35';e.style.fontSize='120%'},
-            function(e){e.style.color='#0077b6';e.style.textDecoration='underline'},
-            function(e){e.style.color='#9b5de5';e.style.fontStyle='italic'},
-            function(e){e.style.color='#00b4d8';e.style.display='inline-block';e.style.transform='rotate(-3deg)'},
-            function(e){e.style.color='#f77f00';e.style.textDecoration='underline wavy #f77f00'},
-            function(e){e.style.color='#d90429';e.style.fontWeight='900'},
-            function(e){e.style.color='#2a9d8f';e.style.letterSpacing='0.1em'}
-          ];
-          var ps = document.querySelectorAll('.home-left p');
-          ps.forEach(function(p){
-            var parts = p.textContent.split(/(\s+)/);
-            p.innerHTML = '';
-            parts.forEach(function(part){
-              var lower = part.toLowerCase().replace(/[^a-z-]/g,'');
-              if (keywords.indexOf(lower) !== -1 && Math.random() < 0.6) {
-                var span = document.createElement('span');
-                span.textContent = part;
-                effects[Math.floor(Math.random() * effects.length)](span);
-                p.appendChild(span);
-              } else {
-                p.appendChild(document.createTextNode(part));
-              }
-            });
-          });
-        }
-
-        // ── cassette music player ──
-        if (active) {
-          var cassette = document.querySelector('.cassette');
-          if (cassette) {
-            var playing = false;
-            var player;
-            var tag = document.createElement('script');
-            tag.src = 'https://www.youtube.com/iframe_api';
-            var firstScript = document.getElementsByTagName('script')[0];
-            firstScript.parentNode.insertBefore(tag, firstScript);
-            window.onYouTubeIframeAPIReady = function(){
-              player = new YT.Player('yt-player', {
-                height: '0',
-                width: '0',
-                videoId: 'o3_InDEtpLA',
-                events: { onReady: function(){ } }
               });
-            };
-            cassette.addEventListener('click', function(){
-              if (!player) return;
-              if (playing) { player.pauseVideo(); cassette.style.opacity = '1'; }
-              else { player.playVideo(); cassette.style.opacity = '0.7'; }
-              playing = !playing;
             });
-          }
-        }
-      })();
-    #yt-player
+    
+    include html/includes/_chinese
+
+    section.youtube
+      iframe(src="https://www.youtube.com/embed/sqBnTFsf2MQ" title="Linux From Scratch | EP 2 | Partitioning and the filesystem" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen)
+
+    section.nekoweb-btn
+      .carousel-track
+        img(src="https://nekoweb.org/assets/buttons/button1.gif")
+        img(src="https://nekoweb.org/assets/buttons/button4.gif")
+        // duplicate
+        img(src="https://nekoweb.org/assets/buttons/button1.gif")
+        img(src="https://nekoweb.org/assets/buttons/button4.gif")
+

@@ -1,0 +1,44 @@
+@use '../colors';
+@use '../mixins/title';
+
+.miscl {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: black;
+    border: 1px solid colors.$ocean-blue;
+    height: 100%;
+    overflow: visible;
+
+    @include title.title("Guestbook", colors.$ocean-blue );
+
+    .guestbook-entries {
+        color: colors.$golden-pollen;
+        padding: 0.5rem;
+        font-size: 0.65rem;
+        overflow-y: auto;
+        flex: 1;
+        overflow: hidden;
+
+        * { font-size: inherit !important; }
+
+        h3 { visibility: hidden; height: 0; }
+
+        a { color: colors.$ocean-blue; }
+
+        input, textarea {
+            background: black;
+            border: 1px solid colors.$ocean-blue;
+            color: colors.$golden-pollen;
+        }
+
+        .comment {
+            border-bottom: 1px solid #222;
+            padding: 0.5rem 0;
+        }
+    }
+
+    #HCB_comment_box .btn {
+        padding: 5px !important;
+    }
+}

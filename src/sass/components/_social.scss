@@ -1,0 +1,94 @@
+@use '../colors';
+
+.social {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    .img {
+        display: block;
+        z-index: 1;
+    }
+
+    ul.social-links {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        z-index: 2;
+        pointer-events: none;
+
+        li {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            z-index: 2;
+
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: black;
+                border: 1px solid colors.$golden-pollen;
+                color: colors.$golden-pollen;
+                font-size: 0.75rem;
+                text-decoration: none;
+                transition: background 0.2s;
+
+                &:hover {
+                    background: colors.$golden-pollen;
+                    color: black;
+                }
+            }
+        }
+    }
+
+    &:hover {
+        ul.social-links {
+            pointer-events: auto;
+
+            li {
+                opacity: 1;
+
+                &:nth-child(1) { transform: translate(calc(-50% - 55px), -50%); }
+                &:nth-child(2) { transform: translate(-50%, -50%); }
+                &:nth-child(3) { transform: translate(calc(-50% + 55px), -50%); }
+            }
+        }
+
+        .img {
+            filter: brightness(1.2);
+        }
+    }
+
+    &::after {
+        content: "Let's connect";
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.3s ease, top 0.3s ease;
+        color: colors.$golden-pollen;
+        font-size: 0.65rem;
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    &:hover::after {
+        opacity: 1;
+        top: 0;
+    }
+}

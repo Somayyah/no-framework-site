@@ -1,182 +1,40 @@
-// ---- Reset ----
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-// ---- Skip link ----
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: 0;
-  z-index: 9999;
-  padding: 0.5em 1em;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-weight: bold;
-}
-.skip-link:focus {
-  top: 0;
-}
-
-// ---- Theme-specific elements hidden by default, shown by active theme ----
-input[name="theme"],
-#dark-mode {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  width: 0;
-  height: 0;
-}
-
-.theme-header,
-.theme-bg,
-.theme-texture,
-.theme-backdrop,
-.theme-construction,
-.theme-social {
-  display: none;
-}
-
-// ---- Fonts ----
-@font-face {
-  font-family: 'Electrolize';
-  src: url('/fonts/Electrolize-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Imprima';
-  src: url('/fonts/Imprima-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Famous College';
-  src: url('/fonts/famous_college/Famous%20College.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-// ---- Root defaults (fallback if no theme loaded) ----
-:root {
-  --font-body:    'Imprima', sans-serif;
-  --font-heading: 'Electrolize', sans-serif;
-  --font-title:   'Famous College', 'Electrolize', sans-serif;
-  --font-mono:    'Courier New', monospace;
-  --max-width:    720px;
-
-  // Theme picker defaults — each theme can override
-  --tp-summary-color:       var(--color-text-alt);
-  --tp-summary-border:      var(--color-border);
-  --tp-summary-hover:       var(--color-text);
-  --tp-panel-bg:            var(--color-bg);
-  --tp-panel-border:        var(--color-border);
-  --tp-panel-shadow:        0 4px 12px rgba(0, 0, 0, 0.1);
-  --tp-label-color:         var(--color-text);
-  --tp-label-hover-bg:      var(--color-bg-alt);
-  --tp-divider:             var(--color-border);
-  --tp-dark-active:         var(--color-accent);
-}
-
-// ---- Layout ----
-html {
-  font-size: 17px;
-  line-height: 1.7;
-}
+@use 'colors';
 
 body {
-  font-family: var(--font-body);
-  background: var(--galaxy-bg, var(--color-bg));
-  background-attachment: fixed;
-  color: var(--color-text);
-  height: 100vh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  grid-template-columns: 1fr;
+    // background-color: colors.$ink-black;
+    color: colors.$bubblegum-pink;
+    background-image: url('/images/bg.gif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: colors.$ink-black;
 
-  &::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: var(--texture-dots);
-    background-size: var(--texture-size);
-    opacity: 0.4;
-    pointer-events: none;
-    z-index: -1;
-  }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: colors.$golden-pollen;
+    }
+
+    &>* {
+        scrollbar-color: colors.$bubblegum-pink colors.$golden-pollen;
+        scrollbar-width: 10px;
+    }
 }
 
-main {
-  min-height: 0;
-  overflow-y: auto;
-  max-width: var(--max-width);
-  width: 100%;
-  margin: 0 auto;
-  padding: 2rem 1rem 4rem;
-}
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.5em 1em;
+    background: black;
+    color: colors.$golden-pollen;
+    border: 1px solid colors.$golden-pollen;
 
-main:has(.grid-home) {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-// ---- Typography ----
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  color: var(--color-text);
-  line-height: 1.25;
-  margin: 2rem 0 0.6rem;
-  font-weight: 700;
-}
-
-h1 {
-  font-family: var(--font-title);
-  font-size: 2.6rem;
-  letter-spacing: 0.02em;
-  font-weight: 900;
-  color: var(--color-title);
-}
-h2 { font-size: 1.55rem; }
-h3 { font-size: 1.2rem; }
-h4 { font-size: 1.05rem; }
-
-p {
-  margin: 0.8rem 0;
-  font-size: 1.05rem;
-}
-
-a {
-  color: var(--color-accent);
-  text-decoration: none;
-  font-weight: 500;
-  background: linear-gradient(currentColor, currentColor) center bottom / 0 1px no-repeat;
-  transition: background-size 0.2s;
-  &:hover {
-    text-decoration: none;
-    background-size: 100% 1px;
-  }
-}
-
-// ---- Lists ----
-ul, ol {
-  margin: 0.6rem 0;
-  padding-left: 1.5rem;
-}
-li { margin: 0.25rem 0; }
-
-// ---- Images ----
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 6px;
-  margin: 1rem 0;
+    &:focus {
+        top: 0.5rem;
+    }
 }

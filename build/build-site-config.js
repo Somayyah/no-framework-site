@@ -5,12 +5,13 @@ const yaml = require("js-yaml");
 const configPath = "src/site.yaml";
 const contentDir = process.argv[2] || "/tmp/content-repo";
 const varsOut = "src/html/includes/_site-vars.pug";
-const footerOut = "src/html/includes/footer.pug";
-const homeRightOut = "src/html/includes/_home-right.pug";
+const bannerOut = "src/html/includes/_banner.pug";
+const homeSocialOut = "src/html/includes/_home-social.pug";
 const navLinksOut = "src/html/includes/_nav-links.pug";
 const homePostsOut = "src/html/includes/_home-posts.pug";
 const homeSayingOut = "src/html/includes/_home-saying.pug";
 const homeCowsayOut = "src/html/includes/_home-cowsay.pug";
+const misclOut = "src/html/includes/miscl.pug";
 
 const matter = require("gray-matter");
 
@@ -42,85 +43,62 @@ if (config.logo) {
 fs.writeFileSync(varsOut, varsPug.trimEnd());
 
 //
-// footer.pug — full footer generated from site.yaml
-// Uses tabs to match the rest of the project's Pug indentation style
+// _banner.pug - Header + GPG Key
 //
-const T = "\t";
-
-let footerPug = "footer\n";
-footerPug += T + "details.footer-toggle(open)\n";
-footerPug += T + T + "summary\n";
-footerPug += T + T + T + "span.arr-up ^\n";
-footerPug += T + T + T + "span.arr-down ⌄\n";
-footerPug += T + T + ".footer-content\n";
-if (config.footer) {
-  const footerText = config.footer.replace(/\{year\}/g, new Date().getFullYear());
-  footerPug += T + T + T + `p ${footerText}\n`;
-}
-
-fs.writeFileSync(footerOut, footerPug);
-
-//
-// _home-right.pug — homepage right column (GPG key + social)
-//
-let homeRightPug = "";
+let bannerPug = "";
 const gpgPath = config.gpg_key
   ? path.join(contentDir, config.gpg_key)
   : null;
 
+/*
+section.gpg-key
+    h1.banner
+        | Hey! 
+        | I'm Sumaia.
+    button.copy-btn 🔐
+*/
+
 if (gpgPath && fs.existsSync(gpgPath)) {
   const gpgContent = fs.readFileSync(gpgPath, "utf8");
-  const escaped = gpgContent
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-  homeRightPug += `section.gpg-key\n`;
-  homeRightPug += `  .gpg-header\n`;
-  homeRightPug += `    h2 GPG Public Key\n`;
-  homeRightPug += `    button.copy-btn Copy\n`;
-  homeRightPug += `  .gpg-body\n`;
-  homeRightPug += `    pre#gpg-key-text\n`;
-  const lines = escaped.split("\n");
-  for (const l of lines) {
-    homeRightPug += `      | ${l}\n`;
-  }
-  homeRightPug += `  script.\n`;
-  homeRightPug += `    document.querySelector('.copy-btn').addEventListener('click',function(){var t=document.getElementById('gpg-key-text').textContent;navigator.clipboard.writeText(t).then(function(){var b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy'},2000)})})\n`;
-  if (config.gpg_fingerprint) {
-    homeRightPug += `  p.fingerprint ${config.gpg_fingerprint}\n`;
-  }
+  const escapedGpg = gpgContent.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n");
+
+  fs.mkdirSync("public/js", { recursive: true });
+  fs.writeFileSync("public/js/gpg-key.js", `window.GPG_KEY = '${escapedGpg}';\n`);
+
+  bannerPug += `section.gpg-key\n`;
+  bannerPug += `    h1.banner\n`;
+  bannerPug += `        | Hey!\n`;
+  bannerPug += `        | I'm Sumaia.\n`;
+  bannerPug += `    script(type="text/javascript" src="/js/gpg-key.js")\n`;
+  bannerPug += `    button.copy-btn 🔐\n`;
+  bannerPug += `    script.\n`;
+  bannerPug += `      document.querySelector('.copy-btn').addEventListener('click',function(){navigator.clipboard.writeText(window.GPG_KEY).then(function(){var b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(function(){b.textContent='🔐'},2000)})})\n`;
+  /*if (config.gpg_fingerprint) {
+    bannerPug += `  p.fingerprint ${config.gpg_fingerprint}\n`;
+  }*/
 }
 
+let homeSocialPug = "";
 if (config.social && config.social.length > 0) {
-  homeRightPug += `section.social-profile\n`;
-  homeRightPug += `  ul.social-links\n`;
+  homeSocialPug += `section.social\n`
+  homeSocialPug += `  img.img(src="/images/reverseearth.gif")\n`
+  homeSocialPug += `  ul.social-links\n`;
   for (const s of config.social) {
     const safeUrl = s.url.replace(/"/g, "&quot;");
     const safeName = (s.name || "").replace(/"/g, "&quot;");
-    homeRightPug += `    li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}" title="${safeName}")\n`;
-    homeRightPug += `      i(class="${s.icon}")\n`;
+    homeSocialPug += `    li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}" title="${safeName}")\n`;
+    homeSocialPug += `      i(class="${s.icon}")\n`;
   }
+  
   if (config.rss) {
-    homeRightPug += `    li.rss-link: a(href="/rss.xml" aria-label="RSS Feed" title="RSS Feed")\n`;
-    homeRightPug += `      i(class="fa-solid fa-rss")\n`;
+    homeSocialPug += `    li.rss-link: a(href="/rss.xml" aria-label="RSS Feed" title="RSS Feed")\n`;
+    homeSocialPug += `      i(class="fa-solid fa-rss")\n`;
   }
 }
 
-if (config.cowsay) {
-  const emailAddr = (config.social || []).find(s => s.name === 'Email')?.url?.replace('mailto:', '') || '';
-  const emailHtml = emailAddr
-    ? `  a.contact-link(href="mailto:${emailAddr}") ${emailAddr}\n`
-    : '';
-  homeRightPug += `section.contact-me\n`;
-  homeRightPug += `  h2 Get in Touch\n`;
-  homeRightPug += `  p Have something to say? Send an email —\n`;
-  homeRightPug += emailHtml;
-  homeRightPug += `  p.contact-note You can encrypt your message using the GPG key above.\n`;
-  homeRightPug += `include _home-cowsay\n`;
-}
+fs.writeFileSync(homeSocialOut, homeSocialPug);
 
-fs.writeFileSync(homeRightOut, homeRightPug);
+fs.writeFileSync(bannerOut, bannerPug);
 
 //
 // _nav-links.pug — nav bar links generated from site.yaml
@@ -136,10 +114,11 @@ for (const item of navItems) {
   if (icon) {
     // Icon only — hide text, show aria-label
     if (item.external) {
-      navPug += `li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}") #[i(class="${icon}")]\n`;
+      navPug += `li: a(href="${safeUrl}" rel="noopener noreferrer" aria-label="${safeName}") #[i(class="${icon}")] #[span ... ${safeName}]\n`;
     } else {
-      navPug += `li: a(href="${safeUrl}" class=(page === "${pageId}" ? "active" : "") aria-label="${safeName}") #[i(class="${icon}")]\n`;
+      navPug += `li: a(href="${safeUrl}" class=(page === "${pageId}" ? "active" : "") aria-label="${safeName}") #[i(class="${icon}")] #[span ... ${safeName}]\n`;
     }
+    navPug += ``
   } else {
     // Text only
     if (item.external) {
@@ -177,11 +156,11 @@ if (fs.existsSync(postsDir)) {
 
   if (recent.length > 0) {
     postsPug += `h2 Recent Posts\n`;
-    postsPug += `.home-cards\n`;
+    postsPug += `nav.home-cards(aria-label="Recent posts")\n`;
     for (const p of recent) {
       postsPug += `  a.card(href="${p.url}")\n`;
-      postsPug += `    span.card-title ${p.title}\n`;
-      if (p.date) postsPug += `    span.card-date ${p.date}\n`;
+      postsPug += `    span.card-title ${p.title} ...\n`;
+      if (p.date) postsPug += `      span.card-date ${p.date}\n`;
     }
   }
 }
@@ -252,10 +231,23 @@ if (config.cowsay) {
     "      `--{__________)        \\/",
   ];
   cowsayPug += `pre.cowsay\n`;
-  for (const l of lines) {
+  for (let l of lines) {
+    l = l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     cowsayPug += `  | ${l}\n`;
   }
 }
 fs.writeFileSync(homeCowsayOut, cowsayPug);
 
+//
+// miscl.pug — guestbook
+//
+let misclPug = "";
+
+misclPug += `section.miscl\n`;
+misclPug += `  .guestbook-entries#HCB_comment_box\n`;
+misclPug += `    p Loading guestbook...\n`;
+misclPug += `  script(type="text/javascript" id="hcb").\n`;
+misclPug += `    /*<!--*/ if(!window.hcb_user){hcb_user={};} (function(){var s=document.createElement("script"), l=hcb_user.PAGE || (""+window.location).replace(/'/g,"%27"), h="https://www.htmlcommentbox.com";s.setAttribute("type","text/javascript");s.setAttribute("src", h+"/jread?page="+encodeURIComponent(l).replace("+","%2B")+"&opts=16798&num=10&ts=1786180226481");if (typeof s!="undefined") document.getElementsByTagName("head")[0].appendChild(s);})(); /*-->*/\n`;
+
+fs.writeFileSync(misclOut, misclPug);
 console.log("Site config generated");

@@ -3,60 +3,42 @@ extends layout.pug
 block vars
 	- var page = "home"
 	- var title = siteTitle
+	- var description = "Reverse engineering, Linux deep dives, and things I learned the hard way"
 
 block content
-	input(type="checkbox" id="col-resize" checked)
-	.grid-home
-		section.home-left
-			if siteAvatar
-				img.avatar(src=siteAvatar alt=siteTitle width="96" height="96")
-			h1= siteTitle
-			h2= siteTagline
-			p Hey there!
-			p Welcome, here I write on anything comes to my mind from info-dumping to documenting my tech experiments in various fields like programming, reverse engineering and computer networking.
-			p If you like to read about how I build and break systems and learn by actually doing then you've come to the right place!
-			include html/includes/_home-saying
-			include html/includes/_home-posts
-		label.col-resize-btn(for="col-resize" aria-label="Resize columns")
-			span.arrow-left &lt;
-			span.arrow-right &gt;
-		aside.home-right
-			include html/includes/_home-right
-	script.
-		(function(){var l=document.querySelector('.home-left');var r=document.querySelector('.home-right');var g=document.querySelector('.grid-home');var b=document.querySelector('.col-resize-btn');function u(s){var m=s.scrollHeight-s.clientHeight;if(m<=0){g.style.setProperty('--scroll-y','0px');return}var p=s.scrollTop/m;var h=s===l?l.clientHeight:r.clientHeight;var range=h-b.offsetHeight;var y=p*range;g.style.setProperty('--scroll-y',Math.max(0,Math.min(y,range))+'px')}l.addEventListener('scroll',function(){u(l)});r.addEventListener('scroll',function(){u(r)});u(l)})()
+	
+	section.index 
+		img.astro(src="/images/spacesuite.png" alt="")
+		section.who
+			h1.banner
+				| Hey!
+				| I'm Sumaia.
 
-block social
-	.theme-social
-		.social-links
-			a.social-btn.social-legacy(href="https://twitter.com/mohd_somayyah" rel="noopener noreferrer" aria-label="Twitter" title="Twitter")
-				i(class="fa-brands fa-x-twitter")
-				span.social-badge legacy
-			a.social-btn(href="https://www.youtube.com/@sumaiiaaa-o5n" rel="noopener noreferrer" aria-label="YouTube" title="YouTube")
-				i(class="fa-brands fa-youtube")
-			a.social-btn(href="https://www.twitch.tv/krist0noveo" rel="noopener noreferrer" aria-label="Twitch" title="Twitch")
-				i(class="fa-brands fa-twitch")
-			a.social-btn(href="mailto:suma11aaa@tutamail.com" rel="noopener noreferrer" aria-label="Email" title="Email")
-				i(class="fa-solid fa-envelope")
-			a.social-btn(href="https://bsky.app/profile/watariuiuiuizifa.bsky.social" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky")
-				i(class="fa-brands fa-bluesky")
-			a.social-btn(href="https://gitlab.com/sumaiiaaa" rel="noopener noreferrer" aria-label="GitLab" title="GitLab")
-				i(class="fa-brands fa-gitlab")
-			a.social-btn.social-placeholder(aria-label="Mastodon" title="Mastodon")
-				i(class="fa-brands fa-mastodon")
-				span.social-badge soon
-		.embed-youtube
-			a(href="https://www.youtube.com/@sumaiiaaa-o5n" rel="noopener noreferrer")
-				i(class="fa-brands fa-youtube")
-				|  YouTube
-		.embed-twitch
-			.twitch-live-indicator
-				img(data-src="/themes/deadbeef/images/twitch_online.gif" alt="")
-				span LIVE
-			iframe.twitch-player(
-				src="https://player.twitch.tv/?channel=krist0noveo&parent=deadbeef.gripe&muted=true"
-				allowfullscreen
-				loading="lazy")
-		.embed-mastodon
-			a
-				i(class="fa-brands fa-mastodon")
-				|  Fediverse soon
+			p I'm a network automation engineer by trade who've been working at Cisco for 5 years with an experience in ISE, AAA, and different IaC technologies such as Ansible, terraform, git, HashiCorp Vault ... etc. 
+			
+			p Off the clock I'm pulling apart binaries, playing around with the Linux kernel flags and writing about low level stuff because I like understanding things from the bottom up.
+
+		section.what
+			h2 Here I write about whatever
+			p I believe in the indie web, and I'd rather 100 authentic followers who love my website and work than million bots keeping tabs on me in the meta sphere.
+			p I don't like tying myself to a schedule or a metric, therefore this site is to stay under construction forever! Don't expect "professionalism" or SEO enhanced content 
+				em Is SEO even still a thing in the age of AI? well it's someone's else's battle not mine) 
+			
+			h2 Are you as in love with the process as I am? If yes, then have a seat.
+
+		section.where
+			section.gpg-key
+				script(type="text/javascript" src="/js/gpg-key.js")
+				button.copy-btn 🔐
+				script.
+					document.querySelector('.copy-btn').addEventListener('click',function(){navigator.clipboard.writeText(window.GPG_KEY).then(function(){var b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(function(){b.textContent='🔐'},2000)})})
+
+			include html/includes/_contact-me.pug
+
+		section.more 
+			h2 Can't trace it? Can't trust it.
+			p 
+				| I run a #[a(href="https://youtube.com/@sumaiiaaa-o5n") YouTube channel] where I break things on camera, I'm slowly learning Chinese 
+				span(style="color: #E84855;") 你好! 
+				and getting into digital art!
+		// include html/includes/_home-posts

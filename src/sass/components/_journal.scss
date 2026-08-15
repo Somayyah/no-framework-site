@@ -1,0 +1,31 @@
+@use '../colors';
+@use '../mixins/title';
+
+.journal {
+    position: relative;
+    background: black;
+    border: 1px solid colors.$golden-pollen;
+    @include title.title("journal", colors.$golden-pollen);
+    overflow: visible;
+
+    #journal-status {
+        margin-top: 0.5rem;
+        padding: 0.5rem;
+        overflow-y: auto;
+        height: 100%;
+
+        p {
+            color: colors.$golden-pollen;
+            font-size: 0.8rem;
+            padding-bottom: 0.5rem;
+
+            &::after {
+                content: "────୨ৎ────";
+                color: colors.$white;
+                font-size: 0.8rem;
+                display: block;
+                margin-top: 0.5rem;
+            }
+        }
+    }
+}

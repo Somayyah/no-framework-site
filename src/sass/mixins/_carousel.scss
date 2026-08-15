@@ -1,0 +1,29 @@
+@keyframes carousel-vertical {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+@keyframes carousel-horizontal {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@mixin carousel-vertical($duration: 20s) {
+    overflow: hidden;
+
+    .carousel-track {
+        display: flex;
+        flex-direction: column;
+        animation: carousel-vertical #{$duration} linear infinite;
+    }
+}
+
+@mixin carousel-horizontal($duration: 20s) {
+    overflow: hidden;
+
+    .carousel-track {
+        display: flex;
+        flex-direction: row;
+        animation: carousel-horizontal #{$duration} linear infinite;
+    }
+}

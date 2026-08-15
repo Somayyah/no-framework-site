@@ -1,0 +1,7 @@
+@use '../colors';
+
+footer {
+    background: black;
+    border: 1px solid colors.$dark-garnet;
+    color: colors.$dark-teal;
+}

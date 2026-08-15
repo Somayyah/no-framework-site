@@ -1,0 +1,12 @@
+@use '../mixins/carousel';
+
+.nekoweb-btn {
+    @include carousel.carousel-horizontal(10s);
+    display: flex;
+    align-items: center;
+
+    .carousel-track {
+        align-items: center;
+        gap: 1rem;
+    }
+}

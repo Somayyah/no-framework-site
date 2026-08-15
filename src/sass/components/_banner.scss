@@ -1,0 +1,20 @@
+.gpg-key {
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 2rem;
+    background: none;
+    border: none;
+
+    .copy-btn {
+        all: unset;
+
+    }
+
+    button:hover {
+
+        transform: scale(1.25) rotate(25deg);
+        transition-duration: 1.5s;
+
+    }
+
+}

@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Expletus+Sans&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+body {
+
+    font-family: "Roboto Mono", monospace;
+
+    main {
+        .post {
+
+            .meta,
+            .description,
+            h1:nth-of-type(1) {
+                font-family: "DM Serif Display", serif;
+            }
+        }
+    }
+
+    header.header {
+        a {
+            font-family: "Black Ops One", system-ui;
+        }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: "DM Serif Display", serif;
+        font-weight: 400;
+        font-style: normal;
+    }
+}

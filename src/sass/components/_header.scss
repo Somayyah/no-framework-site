@@ -1,0 +1,80 @@
+@use '../colors';
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+
+
+    a {
+        display: flex;
+        font-size: clamp(2em, 8vh, 6em);
+        line-height: 1;
+        text-decoration: none;
+        animation: color-change 2s steps(1) infinite;
+        color: colors.$ink-black;
+    }
+
+    img {
+        height: 50px;
+        margin-right: 1rem;
+    }
+
+    p.tagline {
+        color: colors.$white;
+        font-size: 1.5rem;
+        margin-left: 1rem;
+        align-self: center;
+
+        &::after {
+            content: "";
+            animation: tagline-words 2s infinite;
+        }
+    }
+}
+
+@keyframes tagline-words {
+
+    0%,
+    10% {
+        content: "I";
+    }
+
+    10%,
+    20% {
+        content: "don't";
+    }
+
+    20%,
+    30% {
+        content: "use";
+    }
+
+    30%,
+    40% {
+        content: "arch";
+    }
+
+    40%,
+    50% {
+        content: "BTW";
+    }
+
+    50%,
+    100% {
+        content: "I don't use arch BTW";
+    }
+}
+
+@keyframes color-change {
+
+    0%,
+    50% {
+        text-shadow: colors.$bubblegum-pink 2px 3px;
+    }
+
+    50%,
+    100% {
+        text-shadow: colors.$bubblegum-pink -3px -2px;
+    }
+}

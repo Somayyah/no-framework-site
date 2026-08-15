@@ -1,0 +1,283 @@
+@use '../colors';
+@use '../mixins/sticky-note';
+
+main {
+
+    h1:nth-of-type(1) {
+
+        font-size: 3rem;
+    }
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    color: colors.$white;
+    border: 1px solid colors.$white;
+    background-color: rgba($color: colors.$ink-black, $alpha: 0.9);
+
+    pre.saying {
+        font-size: 0.2rem;
+        color: colors.$bubblegum-pink;
+        line-height: 1.1;
+        overflow-x: auto;
+        white-space: pre;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    &>* {
+        margin: 1rem;
+    }
+
+    a {
+        color: colors.$bubblegum-pink;
+    }
+
+    .index {
+
+        .who {}
+
+        .where {}
+
+        .what {}
+
+        img.astro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100px;
+            z-index: 0;
+            pointer-events: none;
+            animation: space-drift 60s ease-in-out infinite;
+        }
+
+    }
+
+    @keyframes space-drift {
+        0%   { transform: translate(2vw, 10vh) rotate(0deg); }
+        25%  { transform: translate(calc(100vw - 120px), 30vh) rotate(120deg); }
+        50%  { transform: translate(50vw, calc(100vh - 120px)) rotate(240deg); }
+        75%  { transform: translate(2vw, 50vh) rotate(360deg); }
+        100% { transform: translate(2vw, 10vh) rotate(480deg); }
+    }
+
+    nav.home-cards {
+
+        &>* {
+            margin-top: 1rem;
+        }
+
+        a {
+            display: block;
+
+            font-size: 0.8rem;
+
+            .card-date {
+                font-size: 0.7rem;
+                font-weight: 100;
+                margin-left: 1rem;
+            }
+        }
+    }
+
+    .post-list {
+        &>* {
+            margin-top: 1rem;
+        }
+
+        .post-item {
+            a {
+                display: inline-block;
+                font-size: 0.8rem;
+            }
+
+            .date {
+                font-size: 0.7rem;
+                font-weight: 100;
+                margin-left: 1rem;
+
+                color: colors.$white;
+
+                &::before {
+                    content: "... ";
+                    color: colors.$white;
+                }
+            }
+        }
+
+    }
+
+    .post {
+
+        .meta,
+        .description,
+        h1:nth-of-type(1) {
+            margin-bottom: 1rem;
+        }
+
+        .post-body {
+
+            pre {
+                padding: .5rem;
+                line-height: 1.25;
+                overflow-x: scroll;
+                background-color: colors.$dark-teal;
+            }
+
+            code {
+                background-color: colors.$dark-teal;
+                padding: 0.15em 0.4em;
+                border-radius: 3px;
+                font-size: 0.9em;
+            }
+
+            pre code {
+                background: none;
+                padding: 0;
+                margin-bottom: 1rem;
+            }
+
+            blockquote {
+                border-left: 3px solid colors.$golden-pollen;
+                padding-left: 1rem;
+                margin: 1rem 0;
+                color: #aaa;
+            }
+
+            a {
+                color: colors.$bubblegum-pink;
+                text-decoration: underline;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                margin: 1.2rem 0 0.5rem;
+                font-weight: bold;
+
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            h4 {
+                font-size: 1rem;
+            }
+
+            p {
+                margin-bottom: 1rem;
+                line-height: 1.6;
+            }
+
+            ul,
+            ol {
+                margin: 0.5rem 0;
+                padding-left: 1.5rem;
+                list-style: circle;
+            }
+
+            .goat-diagram svg {
+                filter: invert(1) hue-rotate(180deg);
+            }
+
+            li {
+                margin: 0.3rem 0;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                margin: 1rem 0;
+            }
+
+            th,
+            td {
+                border: 1px solid #333;
+                padding: 0.5rem;
+                text-align: left;
+            }
+
+            th {
+                background: rgba(26, 26, 46, 0.8);
+            }
+
+            img {
+                max-width: 100%;
+                border-radius: 4px;
+            }
+
+            @media print {
+
+                *,
+                *:before,
+                *:after {
+                    background: transparent !important;
+                    color: #000 !important;
+                    box-shadow: none !important;
+                    text-shadow: none !important;
+                }
+
+                a,
+                a:visited {
+                    text-decoration: underline;
+                }
+
+                a[href]:after {
+                    content: " (" attr(href) ")";
+                }
+
+                abbr[title]:after {
+                    content: " (" attr(title) ")";
+                }
+
+                a[href^="#"]:after,
+                a[href^="javascript:"]:after {
+                    content: "";
+                }
+
+                pre,
+                blockquote {
+                    border: 1px solid #999;
+                    page-break-inside: avoid;
+                }
+
+                thead {
+                    display: table-header-group;
+                }
+
+                tr,
+                img {
+                    page-break-inside: avoid;
+                }
+
+                img {
+                    max-width: 100% !important;
+                }
+
+                p,
+                h2,
+                h3 {
+                    orphans: 3;
+                    widows: 3;
+                }
+
+                h2,
+                h3 {
+                    page-break-after: avoid;
+                }
+            }
+        }
+    }
+
+}

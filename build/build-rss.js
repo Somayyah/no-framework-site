@@ -44,7 +44,7 @@ if (fs.existsSync(postsDir)) {
     const { data: fm, content: body } = matter(raw);
     const title = fm.title || path.basename(f, ".md").replace(/_/g, " ");
     const date = fm.date ? String(fm.date) : "";
-    const desc = fm.description || "";
+    const desc = fm.description || body.replace(/<[^>]*>/g, '').trim().substring(0, 300) || "";
     const slug = sanitizeFilename(path.basename(f, ".md")) + ".html";
     posts.push({ title, date, desc, slug });
   }

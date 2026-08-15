@@ -1,7 +1,5 @@
-title: DEADBEEF
-tagline: got a gripe?
-site_url: https://deadbeef.gripe
-footer: "© {year} suma11aaa@tutamail.com"
+title: MRKY WTRS
+site_url: https://sumaiiaaa.nekoweb.org
 rss: true
 saying: true
 cowsay: true
@@ -11,6 +9,10 @@ gpg_key: assets/gpg-public-key.asc
 gpg_fingerprint: ""
 
 nav:
+  - name: Home
+    url: /
+    page: home
+    icon: fa-solid fa-house
   - name: Posts
     url: /posts/posts.html
     page: posts
@@ -19,44 +21,32 @@ nav:
     url: /tags/tags.html
     page: tags
     icon: fa-solid fa-tags
-  - name: Projects
+  - name: Work
     url: /projects/projects.html
-    page: projects
+    page: work
     icon: fa-solid fa-diagram-project
   - name: Portal
     url: /portal/portal.html
     page: portal
     icon: fa-solid fa-key
-  - name: GitLab
+  - name: Git
     url: https://gitlab.com/sumaiiaaa
     external: true
-    icon: fa-brands fa-gitlab
-  - name: Side Ventures
+    icon: fa-brands fa-git-alt
+  - name: More
     url: /side-ventures/side-ventures.html
     page: side-ventures
     icon: fa-solid fa-seedling
 
 social:
-  - name: Twitter
-    url: https://twitter.com/mohd_somayyah
-    icon: fa-brands fa-x-twitter
-    legacy: true
-  - name: YouTube
-    url: https://www.youtube.com/@sumaiiaaa-o5n
-    icon: fa-brands fa-youtube
-  - name: Twitch
-    url: https://www.twitch.tv/krist0noveo
-    icon: fa-brands fa-twitch
-  - name: Email
-    url: mailto:suma11aaa@tutamail.com
-    icon: fa-solid fa-envelope
-  - name: Bluesky
-    url: https://bsky.app/profile/watariuiuiuizifa.bsky.social
-    icon: fa-brands fa-bluesky
-  - name: GitLab
-    url: https://gitlab.com/sumaiiaaa
-    icon: fa-brands fa-gitlab
-  - name: Mastodon
-    url: ""
-    icon: fa-brands fa-mastodon
+  - name: linktree
+    url: "https://linktr.ee/sumaiiaa"
+    icon: fa-solid fa-tree
     placeholder: true
+  - name: Email
+    url: "mailto:suma11aaa@tutamail.com"
+    icon: fa-regular fa-at
+
+buttons:
+  - name: ari.lt 
+    embedd: '<a href="https://ari.lt/" title="ARI.LT badge" aria-label="Visit ARI.LT" rel="noopener noreferrer"> <img src="https://ari.lt/badge-clean.png" loading="lazy" alt="ARI.LT badge" height="31" width="88" /> </a>'
