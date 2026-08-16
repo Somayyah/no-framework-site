@@ -1,10 +1,9 @@
 @use '../colors';
 @use '../mixins/title';
+@use '../mixins/layout';
 
 .nav {
-    position: relative;
-    background: black;
-    border: 1px solid colors.$bubblegum-pink;
+    @include layout.window-frame(colors.$bubblegum-pink);
     color: colors.$bubblegum-pink;
 
     @include title.title("Navigation", colors.$bubblegum-pink);

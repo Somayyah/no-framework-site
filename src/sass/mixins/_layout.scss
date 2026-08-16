@@ -1,0 +1,11 @@
+@mixin window-frame($border-color) {
+    position: relative;
+    background: black;
+    border: 1px solid $border-color;
+}
+
+@mixin center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

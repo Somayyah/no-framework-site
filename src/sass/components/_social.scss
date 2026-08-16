@@ -1,10 +1,9 @@
 @use '../colors';
+@use '../mixins/layout';
 
 .social {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include layout.center;
     cursor: pointer;
 
     .img {

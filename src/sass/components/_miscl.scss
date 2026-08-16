@@ -1,12 +1,11 @@
 @use '../colors';
 @use '../mixins/title';
+@use '../mixins/layout';
 
 .miscl {
-    position: relative;
+    @include layout.window-frame(colors.$ocean-blue);
     display: flex;
     flex-direction: column;
-    background: black;
-    border: 1px solid colors.$ocean-blue;
     height: 100%;
     overflow: visible;
 

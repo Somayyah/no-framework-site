@@ -1,13 +1,11 @@
 @use '../colors';
+@use '../mixins/layout';
 
 .music {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include layout.center;
     font-size: clamp(1.2rem, 3.5vh, 3.5rem);
     flex-wrap: nowrap;
-    button{
-    all: unset;
-
+    button {
+        all: unset;
     }
 }
